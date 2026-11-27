@@ -1456,6 +1456,73 @@ tbody tr:hover { background: var(--gray-50); }
 .envivo-prox span { font-size: 12px; }
 .envivo-foot-line { font-size: 11.5px; }
 
+
+/* ── EQUIPOS NAVIDAD ── */
+.nvd-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; margin-bottom: 18px; background: var(--surface); border-radius: 20px; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+.nvd-titulo { font-family: var(--font-display); font-size: 30px; letter-spacing: 1.5px; line-height: 1; font-weight: 400; }
+.nvd-resumen { margin-top: 4px; font-size: 13px; color: var(--gray-600); }
+.nvd-resumen b { color: var(--black); }
+.nvd-bar-der { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nvd-regla { font-size: 12px; color: var(--text-soft); }
+.nvd-select { height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); font-family: var(--font-body); font-size: 13px; }
+.nvd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; align-items: start; }
+.nvd-card { background: var(--surface); border-radius: 18px; box-shadow: 0 2px 14px rgba(0,0,0,.06); overflow: hidden; border-top: 5px solid var(--nvd-color); }
+.nvd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; }
+.nvd-card-temp { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--nvd-color); }
+.nvd-card-titulo { font-family: var(--font-display); font-size: 26px; letter-spacing: 1px; line-height: 1; font-weight: 400; }
+.nvd-card-count { min-width: 38px; height: 38px; padding: 0 8px; border-radius: 19px; background: var(--nvd-color); color: #fff; font-family: var(--font-display); font-size: 22px; display: flex; align-items: center; justify-content: center; }
+.nvd-lista { list-style: none; margin: 0; padding: 0 8px 8px; }
+.nvd-miembro { position: relative; padding: 9px 64px 9px 8px; border-top: 1px solid var(--gray-100); }
+.nvd-miembro:first-child { border-top: none; }
+.nvd-m-main { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nvd-m-nombre { font-size: 14px; font-weight: 600; }
+.nvd-chip { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--gray-100); color: var(--gray-800); }
+.nvd-chip-prueba { background: #FEF3C7; color: #92400E; }
+.nvd-m-extra { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; font-size: 12px; color: var(--text-soft); }
+.nvd-m-acciones { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: flex; gap: 2px; }
+.nvd-icon-btn { width: 28px; height: 28px; border: none; background: none; border-radius: 6px; color: var(--gray-400); cursor: pointer; font-size: 16px; line-height: 1; }
+.nvd-icon-btn:hover { background: var(--gray-100); color: var(--black); }
+.nvd-icon-danger:hover { background: #fee2e2; color: var(--accent); font-size: 18px; }
+.nvd-vacio-local { padding: 14px 8px; font-size: 13px; color: var(--text-soft); }
+.nvd-vacio { padding: 2rem; text-align: center; color: var(--text-soft); }
+.nvd-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: var(--surface-soft); border-top: 1px solid var(--line); }
+.nvd-solo-lectura { font-size: 12px; color: var(--text-soft); }
+.nvd-btn { height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); font-family: var(--font-body); font-size: 13px; font-weight: 500; cursor: pointer; }
+.nvd-btn:hover:not(:disabled) { border-color: var(--gray-400); }
+.nvd-btn:disabled { opacity: .45; cursor: default; }
+.nvd-btn-primary { background: var(--black); border-color: var(--black); color: #fff; }
+.nvd-btn-primary:hover:not(:disabled) { opacity: .88; border-color: var(--black); }
+.nvd-capturando .nvd-no-captura { display: none !important; }
+.nvd-capturando .nvd-miembro { padding-right: 8px; }
+.nvd-modal { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; padding: 16px; }
+.nvd-modal.open { display: flex; }
+.nvd-modal-box { width: 100%; max-width: 460px; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--surface); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-md); }
+.nvd-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.nvd-modal-head h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; letter-spacing: 1px; line-height: 1; }
+.nvd-modal-suc { font-size: 13px; color: var(--gray-600); margin-top: 3px; }
+.nvd-tabs { display: flex; gap: 4px; padding: 4px; background: var(--gray-100); border-radius: 10px; margin-bottom: 12px; }
+.nvd-tabs button { flex: 1; height: 32px; border: none; border-radius: 7px; background: none; font-family: var(--font-body); font-size: 13px; cursor: pointer; color: var(--gray-600); }
+.nvd-tabs button.active { background: var(--surface); color: var(--black); font-weight: 600; box-shadow: var(--shadow-sm); }
+.nvd-label { display: block; margin: 10px 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--gray-600); }
+.nvd-input { width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 14px; background: var(--surface); box-sizing: border-box; }
+.nvd-input:focus { outline: none; border-color: var(--gray-400); }
+.nvd-lista-emp { list-style: none; margin: 8px 0 0; padding: 0; max-height: 230px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.nvd-emp { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: none; border-bottom: 1px solid var(--gray-100); background: none; font-family: var(--font-body); font-size: 14px; text-align: left; cursor: pointer; }
+.nvd-emp small { font-size: 11px; color: var(--text-soft); white-space: nowrap; }
+.nvd-emp:hover:not(:disabled) { background: var(--gray-50); }
+.nvd-emp.sel { background: var(--black); color: #fff; }
+.nvd-emp.sel small { color: #ccc; }
+.nvd-emp:disabled { cursor: not-allowed; color: var(--gray-400); }
+.nvd-li-info { padding: 12px 10px; font-size: 13px; color: var(--text-soft); }
+.nvd-ayuda { font-size: 12px; color: var(--text-soft); margin-top: 6px; }
+.nvd-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.nvd-modal-error { min-height: 18px; margin-top: 10px; font-size: 13px; color: var(--danger); }
+.nvd-modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+@media (max-width: 560px) {
+  .nvd-campos { grid-template-columns: 1fr; }
+  .nvd-grid { grid-template-columns: 1fr; }
+  .nvd-regla { display: none; }
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -1490,6 +1557,7 @@ tbody tr:hover { background: var(--gray-50); }
       <button class="nav-btn" id="navEntradas">Entradas</button>
       <button class="nav-btn" id="navMapa">Mapa de reparto</button>
       <button class="nav-btn" id="navStock" style="display:none">Stock</button>
+      <button class="nav-btn" id="navNavidad" style="display:none">🎄 Equipos Navidad</button>
     </nav>
     <div class="sesion-chip" id="sesionChip">
       <span class="sesion-nombre" id="sesionNombre">Admin</span>
@@ -1803,6 +1871,63 @@ tbody tr:hover { background: var(--gray-50); }
       </div>
     </div>
 
+    <!-- EQUIPOS NAVIDAD -->
+    <div id="navidadBody" style="display:none">
+      <div class="nvd-bar">
+        <div>
+          <h2 class="nvd-titulo" id="nvdTitulo">Equipos Navidad</h2>
+          <div class="nvd-resumen" id="nvdResumen"></div>
+        </div>
+        <div class="nvd-bar-der">
+          <span class="nvd-regla">Cada persona puede estar en un solo equipo</span>
+          <select id="nvdTemporada" class="nvd-select" aria-label="Temporada"></select>
+        </div>
+      </div>
+      <div id="nvdGrid" class="nvd-grid"></div>
+    </div>
+
+  </div>
+</div>
+<!-- MODAL EQUIPOS NAVIDAD -->
+<div class="nvd-modal" id="nvdModal" role="dialog" aria-modal="true" aria-labelledby="nvdModalTitulo">
+  <div class="nvd-modal-box">
+    <div class="nvd-modal-head">
+      <div>
+        <h3 id="nvdModalTitulo">Agregar al equipo</h3>
+        <div class="nvd-modal-suc" id="nvdModalSuc"></div>
+      </div>
+      <button class="modal-close" id="nvdModalCerrar" aria-label="Cerrar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="nvd-tabs" id="nvdTabs">
+      <button type="button" data-nvd-tipo="existente" class="active">Empleado existente</button>
+      <button type="button" data-nvd-tipo="nuevo">Nuevo a prueba</button>
+    </div>
+    <div id="nvdPanelExistente">
+      <input type="search" id="nvdBuscar" class="nvd-input" placeholder="Buscar por nombre..." autocomplete="off">
+      <ul class="nvd-lista-emp" id="nvdListaEmp"></ul>
+    </div>
+    <div id="nvdPanelNuevo" style="display:none">
+      <label class="nvd-label" for="nvdNombreNuevo">Nombre y apellido</label>
+      <input type="text" id="nvdNombreNuevo" class="nvd-input" maxlength="80" placeholder="Ej: Juan Pérez" autocomplete="off">
+      <p class="nvd-ayuda">Para gente que están probando y todavía no figura como empleado. Queda marcado "A prueba".</p>
+    </div>
+    <div class="nvd-campos">
+      <div>
+        <label class="nvd-label" for="nvdPuesto">Puesto</label>
+        <select id="nvdPuesto" class="nvd-input"></select>
+      </div>
+      <div>
+        <label class="nvd-label" for="nvdTelefono">Teléfono (opcional)</label>
+        <input type="tel" id="nvdTelefono" class="nvd-input" maxlength="30" autocomplete="off">
+      </div>
+    </div>
+    <label class="nvd-label" for="nvdNota">Nota (opcional)</label>
+    <input type="text" id="nvdNota" class="nvd-input" maxlength="200" placeholder="Ej: solo turno tarde" autocomplete="off">
+    <div class="nvd-modal-error" id="nvdModalError"></div>
+    <div class="nvd-modal-foot">
+      <button type="button" class="nvd-btn" id="nvdCancelar">Cancelar</button>
+      <button type="button" class="nvd-btn nvd-btn-primary" id="nvdGuardar">Guardar</button>
+    </div>
   </div>
 </div>
 <!-- MODAL PEDIDO -->
@@ -2001,6 +2126,7 @@ tbody tr:hover { background: var(--gray-50); }
     <button class="drawer-nav-btn" id="drawerNavEntradas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg> Entradas</button>
     <button class="drawer-nav-btn" id="drawerNavMapa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Mapa de reparto</button>
     <button class="drawer-nav-btn" id="drawerNavStock" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/></svg> Stock</button>
+    <button class="drawer-nav-btn" id="drawerNavNavidad" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Equipos Navidad</button>
   </nav>
   <div style="text-align:center;padding:.75rem 1rem 1rem;font-size:10px;letter-spacing:.02em;color:var(--gray-400)">Croma App · Desarrollado por Nequ</div>
 </div>
@@ -2228,11 +2354,11 @@ function cerrarDrawer() {
 
 function initNav() {
   var btnAct = document.getElementById('btnActualizar');
-  if (btnAct) btnAct.addEventListener('click', function(){ if(vistaActual==='horarios') cargarHorarios(); else cargarDatos(); });
+  if (btnAct) btnAct.addEventListener('click', function(){ if(vistaActual==='horarios') cargarHorarios(); else if(vistaActual==='navidad') cargarNavidad(); else cargarDatos(); });
 
   var navMap = {
-    navPedidos:'hoy', navCajas:'cajas', navHorarios:'horarios', navEntradas:'entradas', navMapa:'mapa', navStock:'stock', navEnVivo:'envivo',
-    drawerNavPedidos:'hoy', drawerNavCajas:'cajas', drawerNavHorarios:'horarios', drawerNavEntradas:'entradas', drawerNavMapa:'mapa', drawerNavStock:'stock', drawerNavEnVivo:'envivo'
+    navPedidos:'hoy', navCajas:'cajas', navHorarios:'horarios', navEntradas:'entradas', navMapa:'mapa', navStock:'stock', navEnVivo:'envivo', navNavidad:'navidad',
+    drawerNavPedidos:'hoy', drawerNavCajas:'cajas', drawerNavHorarios:'horarios', drawerNavEntradas:'entradas', drawerNavMapa:'mapa', drawerNavStock:'stock', drawerNavEnVivo:'envivo', drawerNavNavidad:'navidad'
   };
   Object.keys(navMap).forEach(function(id) {
     var el = document.getElementById(id);
@@ -2314,6 +2440,14 @@ function initNav() {
     var elDNEV = document.getElementById('drawerNavEnVivo');
     if (elDNEV) elDNEV.style.display = '';
   }
+  // Equipos Navidad: admin/horarios (todos los locales), encargado (edita el
+  // suyo), operador (solo lectura). El backend vuelve a validar cada escritura.
+  if (sesionRol === 'admin' || sesionRol === 'encargado' || sesionRol === 'horarios' || sesionRol === 'operador') {
+    ['navNavidad', 'drawerNavNavidad'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.style.display = '';
+    });
+  }
   if (sesionRol === 'jefe') {
     ['navPedidos','navCajas','navHorarios','navEntradas','navMapa','navStock',
      'drawerNavPedidos','drawerNavCajas','drawerNavHorarios','drawerNavEntradas','drawerNavMapa','drawerNavStock'
@@ -2378,6 +2512,7 @@ function obtenerVistaInicial() {
   if (sesionRol === 'horarios') {
     vistasValidas = vistasValidas.filter(function(v) { return v !== 'entradas'; });
   }
+  if (sesionRol === 'admin' || sesionRol === 'encargado' || sesionRol === 'horarios' || sesionRol === 'operador') vistasValidas.push('navidad');
 
   var guardada = null;
   try { guardada = localStorage.getItem('croma_panel_ultima_vista'); } catch(e) {}
@@ -2460,7 +2595,7 @@ function cerrarSesion() {
 function setVista(v) {
   vistaActual = v;
   try { localStorage.setItem('croma_panel_ultima_vista', v); } catch(e) {}
-  ['navPedidos','navCajas','navHorarios','navEntradas','navMapa','navStock','navEnVivo'].forEach(function(id) {
+  ['navPedidos','navCajas','navHorarios','navEntradas','navMapa','navStock','navEnVivo','navNavidad'].forEach(function(id) {
     var el = document.getElementById(id);
     if (!el) return;
     var target = id.replace('nav','').toLowerCase();
@@ -2471,10 +2606,11 @@ function setVista(v) {
       (target === 'entradas' && v === 'entradas') ||
       (target === 'mapa'     && v === 'mapa') ||
       (target === 'stock'    && v === 'stock') ||
-      (target === 'envivo'   && v === 'envivo')
+      (target === 'envivo'   && v === 'envivo') ||
+      (target === 'navidad'  && v === 'navidad')
     );
   });
-  ['drawerNavPedidos','drawerNavCajas','drawerNavHorarios','drawerNavEntradas','drawerNavMapa','drawerNavStock','drawerNavEnVivo'].forEach(function(id) {
+  ['drawerNavPedidos','drawerNavCajas','drawerNavHorarios','drawerNavEntradas','drawerNavMapa','drawerNavStock','drawerNavEnVivo','drawerNavNavidad'].forEach(function(id) {
     var el = document.getElementById(id);
     if (!el) return;
     var target = id.replace('drawerNav','').toLowerCase();
@@ -2485,7 +2621,8 @@ function setVista(v) {
       (target === 'entradas' && v === 'entradas') ||
       (target === 'mapa'     && v === 'mapa') ||
       (target === 'stock'    && v === 'stock') ||
-      (target === 'envivo'   && v === 'envivo')
+      (target === 'envivo'   && v === 'envivo') ||
+      (target === 'navidad'  && v === 'navidad')
     );
   });
 
@@ -2495,7 +2632,8 @@ function setVista(v) {
   var esMapa     = v === 'mapa';
   var esStock    = v === 'stock';
   var esEnVivo   = v === 'envivo';
-  var esPedidos  = !esHorarios && !esCajas && !esEntradas && !esMapa && !esStock && !esEnVivo;
+  var esNavidad  = v === 'navidad';
+  var esPedidos  = !esHorarios && !esCajas && !esEntradas && !esMapa && !esStock && !esEnVivo && !esNavidad;
   document.getElementById('panelPendientes').style.display   = esPedidos ? '' : 'none';
   document.getElementById('panelSolucionados').style.display = esPedidos ? '' : 'none';
   document.getElementById('cajasBody').style.display         = esCajas    ? '' : 'none';
@@ -2504,6 +2642,7 @@ function setVista(v) {
   document.getElementById('mapaBody').style.display          = esMapa     ? '' : 'none';
   document.getElementById('stockBody').style.display         = esStock    ? '' : 'none';
   document.getElementById('envivoBody').style.display        = esEnVivo   ? '' : 'none';
+  document.getElementById('navidadBody').style.display       = esNavidad  ? '' : 'none';
   if (!esMapa) detenerMapaReparto();
   var controlsEl = document.getElementById('controlsBar');
   var statsEl    = document.getElementById('statsRow');
@@ -2529,6 +2668,8 @@ function setVista(v) {
     iniciarVistaStock();
   } else if (esEnVivo) {
     cargarEnVivo();
+  } else if (esNavidad) {
+    cargarNavidad();
   } else {
     renderPanel();
   }
@@ -6914,5 +7055,6 @@ function toast(msg, tipo) {
   setTimeout(function(){ t.className = 'dash-toast'; }, 3000);
 }
 </script>
+<script src="navidad-equipos.js?v=20261127"></script>
 </body>
 </html>
