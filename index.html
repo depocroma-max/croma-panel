@@ -2973,13 +2973,12 @@ function envivoNombreCorto(nombre) {
 }
 
 function envivoAvatarHTML(nombre, suc, estadoDot) {
-  var foto = buscarFotoEmpleado(nombre);
+  // Sin foto (o foto rota) → misma imagen por defecto que Croma Horarios
+  // (avatar-default.jpg). Las iniciales quedan solo si esa imagen tampoco carga.
+  var foto = buscarFotoEmpleado(nombre) || 'avatar-default.jpg';
   var inic = iniciales(nombre);
   var dot  = estadoDot ? '<span class="estado-dot ' + estadoDot + '"></span>' : '';
-  if (foto) {
-    return '<div class="envivo-emp-avatar"><img src="' + foto + '" alt="" onerror="this.style.display=\'none\';this.parentElement.insertAdjacentText(\'afterbegin\',\'' + inic + '\')">' + dot + '</div>';
-  }
-  return '<div class="envivo-emp-avatar" style="background:' + suc.colorLight + ';color:' + suc.color + '">' + inic + dot + '</div>';
+  return '<div class="envivo-emp-avatar" style="background:' + suc.colorLight + ';color:' + suc.color + '"><img src="' + foto + '" alt="" onerror="if(!this.dataset.def){this.dataset.def=1;this.src=\'avatar-default.jpg\';return;}this.style.display=\'none\';this.parentElement.insertAdjacentText(\'afterbegin\',\'' + inic + '\')">' + dot + '</div>';
 }
 
 // Fase 3C — estado del camino Node (ENVIVO_NODE=true). El array ya viene
