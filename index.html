@@ -3773,7 +3773,11 @@ function renderContenidoLocal() {
       // celda puntual, no solo un mensaje de texto arriba.
       var filaConConflicto = horarioConflicto && horarioConflicto.empleado === emp.empleado;
       html += '<tr' + (filaConConflicto ? ' class="hor-fila-conflicto"' : '') + '><td><div class="hor-emp-cell">';
-      html += '<div class="hor-avatar">' + (foto ? '<img src="' + foto + '" alt=""' + (fotoPropia ? ' crossorigin="anonymous"' : '') + ' onerror="this.parentElement.textContent=\'' + inic + '\'">' : inic) + '</div>';
+      // Sin foto propia (o foto rota) → avatar-default.jpg, igual que En
+      // vivo. Las iniciales quedan solo si esa imagen tampoco carga. Es del
+      // mismo origen, así que también entra en "Compartir imagen".
+      html += '<div class="hor-avatar"><img src="' + (foto || 'avatar-default.jpg') + '" alt=""' + (fotoPropia ? ' crossorigin="anonymous"' : '')
+        + ' onerror="if(!this.dataset.def){this.dataset.def=1;this.removeAttribute(\'crossorigin\');this.src=\'avatar-default.jpg\';return;}this.parentElement.textContent=\'' + inic + '\'"></div>';
       html += '<span class="hor-emp-nombre">' + escapeHtml(nombreVisible) + '</span>';
       // Fase 4A §12: mismo badge que ya usaba el modal legacy, sin crear
       // una segunda clasificación de fila. "MANUAL" reemplaza a "EXTERNO"
