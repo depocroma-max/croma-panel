@@ -1353,6 +1353,7 @@ tbody tr:hover { background: var(--gray-50); }
 .envivo-chip.ok { background: #f0fdf4; color: #16a34a; } .envivo-chip.ok b { color: #15803d; }
 .envivo-chip.prox { background: #eff6ff; color: #2563eb; } .envivo-chip.prox b { color: #1d4ed8; }
 .envivo-chip.atraso { background: #fef2f2; color: #dc2626; } .envivo-chip.atraso b { color: #b91c1c; }
+.envivo-chip.prueba { background: var(--gray-100); color: var(--gray-600); } .envivo-chip.prueba b { color: var(--gray-800); }
 .envivo-chip.cero { background: var(--gray-50); color: var(--gray-400); } .envivo-chip.cero b { color: var(--gray-400); }
 .envivo-board { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
 .envivo-card { border: none; border-radius: 20px; box-shadow: 0 2px 14px rgba(0,0,0,.06); border-top: none; position: relative; min-height: 190px; }
@@ -1394,6 +1395,8 @@ tbody tr:hover { background: var(--gray-50); }
 .envivo-prox i { font-style: normal; font-weight: 700; color: var(--black); font-variant-numeric: tabular-nums; }
 .envivo-foot-line.pausa { color: #92400e; }
 .envivo-foot-line.pausa svg { color: #d97706; }
+.envivo-foot-line.prueba { color: var(--gray-500); }
+.envivo-foot-line.prueba svg { color: var(--gray-400); }
 /* Ajuste al boceto aprobado: encabezado en una fila, filas limpias, alerta en pildora */
 .envivo-bar { padding: 18px 26px; border-radius: 22px; }
 .envivo-bar-main { flex-direction: row; align-items: center; gap: 16px; }
@@ -3183,7 +3186,7 @@ function renderEnVivoPanelNode() {
     });
   }
 
-  var totalPresentes = 0, totalProximos = 0, totalAtrasados = 0;
+  var totalPresentes = 0, totalProximos = 0, totalAtrasados = 0, totalAPrueba = 0;
   var html = '';
   sucursalesVer.forEach(function(suc) {
     var items = envivoDataNode.filter(function(r) { return r.sucursal === suc.nombre; });
@@ -3192,6 +3195,10 @@ function renderEnVivoPanelNode() {
     var atrasados  = items.filter(function(r) { return r.estado === 'ATRASO'; });
     var proximos   = items.filter(function(r) { return r.estado === 'PROXIMO'; });
     var terminados = items.filter(function(r) { return r.estado === 'FINALIZADO'; });
+    // Sin alta todavía (ej. franquero de prueba cargado a mano): no fichan,
+    // así que no cuentan como atraso ni próximo ingreso — ver envivo.js.
+    var aPrueba    = items.filter(function(r) { return r.estado === 'A_PRUEBA'; });
+    totalAPrueba += aPrueba.length;
     totalPresentes += presentes.length;
     totalProximos += proximos.length;
     totalAtrasados += atrasados.length;
@@ -3233,7 +3240,7 @@ function renderEnVivoPanelNode() {
       html += '<div class="envivo-vacia-msg">' + icon('calendar', 'icon-16') + '<span>Sin registros hoy</span></div>';
     }
 
-    if (pausados.length || atrasados.length || proximos.length || terminados.length) {
+    if (pausados.length || atrasados.length || proximos.length || terminados.length || aPrueba.length) {
       html += '<div class="envivo-card-foot">';
       if (atrasados.length) {
         html += '<div class="envivo-alertas">';
@@ -3264,6 +3271,10 @@ function renderEnVivoPanelNode() {
         var extra = (item.plan && item.plan.estado === 'SIN_HORARIO') ? ' (sin horario cargado)' : '';
         html += '<div class="envivo-foot-line fin">' + icon('check', 'icon-12') + '<span><b>' + envivoNombreCorto(item.empleado) + '</b> terminó ' + salida + extra + '</span></div>';
       });
+      aPrueba.forEach(function(item) {
+        var turno = (item.plan && item.plan.bloques || []).map(function(b) { return b.entrada + '–' + b.salida; }).join(' / ');
+        html += '<div class="envivo-foot-line prueba" title="Todavía sin alta: no ficha, no se controla el horario">' + icon('user', 'icon-12') + '<span><b>' + escapeHtml(String(item.empleado || '').replace(/^\d+\s+/, '')) + '</b> a prueba' + (turno ? ' · turno ' + turno : '') + '</span></div>';
+      });
       html += '</div>';
     }
 
@@ -3291,6 +3302,7 @@ function renderEnVivoPanelNode() {
       chip('ok', '<span class="envivo-live-dot"></span>', totalPresentes, 'trabajando', 'EN VIVO ·') +
       chip('prox', icon('calendar', 'icon-14'), totalProximos, totalProximos === 1 ? 'próximo ingreso' : 'próximos ingresos') +
       chip('atraso', icon('alertTriangle', 'icon-14'), totalAtrasados, totalAtrasados === 1 ? 'atrasado' : 'atrasados') +
+      chip('prueba', icon('user', 'icon-14'), totalAPrueba, 'a prueba') +
       '</div>';
   }
 }
@@ -3767,7 +3779,9 @@ function renderContenidoLocal() {
       // una segunda clasificación de fila. "MANUAL" reemplaza a "EXTERNO"
       // para dejar explícito que este nombre nunca se confirmó contra la
       // lista real (pedido del usuario tras el caso FRAN/FRANCISCO PACHADO).
-      if (editando && esManual) html += '<span class="carga-emp-externo" title="Cargado a mano — no confirmado contra la lista de empleados">MANUAL</span>';
+      // "A PRUEBA" (reemplaza a "MANUAL"): no figura en la lista de
+      // empleados, así que En vivo no lo controla hasta que tenga el alta.
+      if (editando && (esManual || sinAltaEnRoster(emp.empleado))) html += '<span class="carga-emp-externo" title="Sin alta todavía: no ficha y En vivo no lo marca como atrasado">A PRUEBA</span>';
       else if (editando && emp.externo) html += '<span class="carga-emp-externo">EXTERNO</span>';
       if (editando) {
         html += '<button type="button" class="btn-quitar-emp" data-acciones-emp="' + escapeAttr(emp.empleado) + '" title="Acciones de ' + escapeAttr(nombreVisible) + '" aria-label="Acciones de ' + escapeAttr(nombreVisible) + '">' + icon('moreHorizontal','ic-xs') + '</button>';
@@ -4047,6 +4061,17 @@ function entrarModoEdicionHorario(suc) {
   cargandoSemanaAnterior   = false;
   recalcularConflictoLocal(); // por si el horario ya guardado (Sheets) tenía un conflicto sin detectar de antes
   renderContenidoLocal();
+  asegurarRosterCargado(); // para marcar "A PRUEBA" a quien no tiene alta (ver sinAltaEnRoster)
+}
+
+// true si la lista real de empleados ya está cargada y `nombre` no figura:
+// persona sin alta (ej. franquero de prueba cargado a mano). Mismo criterio
+// que usa En vivo en el backend para mostrarla "a prueba" y no como atrasada.
+function sinAltaEnRoster(nombre) {
+  if (!rosterCargado) return false;
+  var norm = function(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); };
+  var buscado = norm(nombre);
+  return !todosEmpleados.some(function(e) { return norm(e.nombre) === buscado; });
 }
 
 // Descarta el borrador y vuelve a modo vista. Nunca dispara un request —
@@ -4352,11 +4377,15 @@ async function asegurarRosterCargado() {
   rosterCargando = true;
   rosterError    = null;
   renderContenidoLocal();
+  var sucPedida = sucursalEditando;
   try {
     var [resEmp, resTodos] = await Promise.all([
       fetchHorariosSemanalesNode('/api/horarios-semanales/empleados?sucursal=' + encodeURIComponent(sucursalEditando)),
       fetchHorariosSemanalesNode('/api/horarios-semanales/empleados/todos'),
     ]);
+    // Ahora se pide al entrar a editar: si mientras tanto salió o cambió de
+    // local, esta respuesta ya no corresponde (otra sesión de edición).
+    if (sucursalEditando !== sucPedida) return;
     if (resEmp.status === 200 && resEmp.data && resEmp.data.ok && resTodos.status === 200 && resTodos.data && resTodos.data.ok) {
       empleadosLista = resEmp.data.empleados;
       todosEmpleados = resTodos.data.empleados;
@@ -4581,7 +4610,7 @@ function buildPanelAgregarManual() {
   var html = '<div class="hor-celda-editor" id="panelAgregar">';
   html += '<div class="hor-celda-editor-head"><div class="hor-celda-editor-emp">Agregar manual</div>';
   html += '<button type="button" class="hor-celda-editor-listo" onclick="cerrarPanelAgregar()">Cerrar</button></div>';
-  html += '<div class="hor-guardado-error">⚠ Este empleado no se busca en la lista real — puede ser alguien de prueba o que todavía no está cargado en el sistema. No va a tener foto ni apodo, y queda marcado como "MANUAL" en la grilla.</div>';
+  html += '<div class="hor-guardado-error">⚠ Este empleado no se busca en la lista real — puede ser alguien de prueba o que todavía no está cargado en el sistema. No va a tener foto ni apodo y queda marcado "A PRUEBA": no ficha, y En vivo no lo marca como atrasado hasta que tenga el alta.</div>';
   html += '<div class="hor-celda-editor-horas" style="margin-top:.6rem">';
   html += '<input type="text" id="agregarManualInput" class="hora-input" placeholder="Nombre completo" style="width:auto;flex:1;text-align:left;text-transform:none">';
   html += '<button type="button" class="btn-agregar-emp" onclick="agregarExternoManualInline(document.getElementById(\'agregarManualInput\').value)">Agregar</button>';
