@@ -805,6 +805,27 @@ td { padding: 10px 14px; vertical-align: middle; }
 .hor-agregar-item:hover, .hor-agregar-item-externo:hover { background: var(--gray-50); border-color: var(--gray-200); }
 .hor-agregar-item-externo small { display: block; color: var(--gray-400); font-weight: 400; margin-top: 1px; }
 
+/* Panel "Copiar el horario de X" — vista previa del origen + destinos con su semana actual. */
+.hor-mini-semana       { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.hor-mini-dia          { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 0; }
+.hor-mini-dia-label    { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: var(--gray-400); text-align: center; }
+.hor-mini-dia-turno    { font-size: 10px; font-weight: 600; line-height: 1.25; text-align: center; padding: 4px 1px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hor-mini-sep          { display: block; height: 0; margin: 2px 4px; border-top: 1px solid currentColor; opacity: .35; }
+.hor-mini-semana-chica .hor-mini-dia-label { display: none; }
+.hor-mini-semana-chica .hor-mini-dia-turno { font-size: 9px; padding: 2px 1px; opacity: .85; }
+.hor-dup-aviso         { margin-top: .7rem; padding: 8px 10px; font-size: 12px; line-height: 1.4; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; border-radius: var(--radius-sm); }
+.hor-dup-lista         { display: flex; flex-direction: column; gap: 5px; max-height: 300px; overflow-y: auto; }
+.hor-dup-item          { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border: 1px solid var(--gray-100); border-radius: var(--radius-sm); cursor: pointer; background: var(--white); }
+.hor-dup-item:hover    { background: var(--gray-50); border-color: var(--gray-200); }
+.hor-dup-item:has(input:checked) { border-color: var(--black); background: var(--gray-50); }
+.hor-dup-item input    { margin-top: 2px; flex-shrink: 0; accent-color: var(--black); }
+.hor-dup-item-cuerpo   { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hor-dup-item-nombre   { font-size: 13px; font-weight: 600; color: var(--black); }
+.hor-dup-item-nombre small { font-weight: 400; color: var(--gray-400); }
+.hor-dup-item-actual   { font-size: 10px; color: var(--gray-400); }
+.hor-dup-aplicar       { width: 100%; margin-top: .7rem; white-space: normal; height: auto; min-height: 40px; padding: 8px 14px; }
+.hor-dup-aplicar:disabled { background: var(--gray-200); color: var(--gray-400); box-shadow: none; cursor: not-allowed; }
+
 /* Botón "quitar" de una fila en modo edición — discreto (ver Fase 4A §13),
    empujado al final de la celda de empleado. */
 .hor-emp-cell .btn-quitar-emp { margin-left: auto; flex-shrink: 0; }
@@ -3961,11 +3982,18 @@ function renderContenidoLocal() {
     grid.querySelectorAll('[data-quitar-desde-panel]').forEach(function(btn) {
       btn.addEventListener('click', function() { quitarEmpleadoInline(btn.getAttribute('data-quitar-desde-panel')); });
     });
-    grid.querySelectorAll('[data-duplicar-destino]').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        duplicarHorarioEmpleado(panelDuplicarEmpleado, btn.getAttribute('data-duplicar-destino'));
+    var panelDup = grid.querySelector('#panelDuplicarEmpleado');
+    if (panelDup) {
+      panelDup.querySelectorAll('[data-duplicar-check]').forEach(function(chk) {
+        chk.addEventListener('change', function() { actualizarBotonDuplicar(panelDup); });
       });
-    });
+      var btnDup = panelDup.querySelector('[data-duplicar-aplicar]');
+      if (btnDup) btnDup.addEventListener('click', function() {
+        var destinos = [];
+        panelDup.querySelectorAll('[data-duplicar-check]:checked').forEach(function(chk) { destinos.push(chk.getAttribute('data-duplicar-check')); });
+        duplicarHorarioEmpleado(panelDuplicarEmpleado, destinos);
+      });
+    }
   }
 }
 
@@ -4720,7 +4748,9 @@ function buildPanelAccionesEmpleado() {
   html += '<button type="button" class="hor-celda-editor-listo" onclick="cerrarPanelAccionesEmpleado()">Cerrar</button></div>';
   var otros = Object.keys(horariosEditando).filter(function(n){ return n !== nombre; });
   if (otros.length) {
-    html += '<button type="button" class="hor-agregar-item" data-copiar-a-otro="1">Copiar horario a otro empleado</button>';
+    // Antes llevaba data-copiar-a-otro="1" y el handler buscaba un empleado
+    // llamado "1": el botón no hacía nada. Tiene que ser el nombre real.
+    html += '<button type="button" class="hor-agregar-item" data-copiar-a-otro="' + escapeAttr(nombre) + '">Copiar el horario de ' + escapeHtml(nombreVisible) + ' a otros empleados…</button>';
   }
   html += '<button type="button" class="hor-agregar-item hor-agregar-item-danger" data-quitar-desde-panel="' + escapeAttr(nombre) + '">Quitar de esta semana</button>';
   html += '</div>';
@@ -4746,44 +4776,112 @@ function buildPanelDuplicarEmpleado() {
   // no solo con un guard en el handler.
   var destinos = Object.keys(horariosEditando).filter(function(n){ return n !== origen; });
   var html = '<div class="hor-celda-editor" id="panelDuplicarEmpleado">';
-  html += '<div class="hor-celda-editor-head"><div class="hor-celda-editor-emp">Copiar horario de ' + escapeHtml(origenVisible) + '</div>';
+  html += '<div class="hor-celda-editor-head"><div><div class="hor-celda-editor-emp">Copiar el horario de ' + escapeHtml(origenVisible) + '</div>';
+  html += '<div class="hor-celda-editor-dia">Elegí a quién se lo querés copiar</div></div>';
   html += '<button type="button" class="hor-celda-editor-listo" onclick="cerrarPanelDuplicarEmpleado()">Cerrar</button></div>';
+
+  // Qué se va a copiar: la semana del origen, visible antes de elegir.
+  html += '<div class="hor-celda-bloque-label">Horario que se copia</div>';
+  html += buildMiniSemana(origen, false);
+
+  if (semanaSinTurnos(origen)) {
+    html += '<div class="hor-dup-aviso">' + escapeHtml(origenVisible) + ' no tiene turnos en este local esta semana. '
+      + 'Si lo copiás, los empleados que elijas quedan <b>Libre todos los días</b>.</div>';
+  }
+
   if (!destinos.length) {
     html += '<div class="hor-edicion-hint">No hay otro empleado en esta semana para copiar el horario.</div>';
   } else {
-    html += '<div class="hor-agregar-lista">';
+    html += '<div class="hor-celda-bloque-label" style="margin-top:.9rem">Reemplazar el horario de</div>';
+    html += '<div class="hor-dup-lista">';
     destinos.forEach(function(n) {
       // Fase 5 §7 — si hay APODO, el nombre completo se muestra como
-      // secundario (mismo criterio que ya usaba "+ Externo" con la
-      // sucursal): desambigua sin necesidad de mostrarlo siempre.
+      // secundario: desambigua sin necesidad de mostrarlo siempre.
       var visible    = nombreVisibleEmpleado(n);
       var nombreReal = n.replace(/^\d+\s+/, '');
-      html += '<button type="button" class="hor-agregar-item-externo" data-duplicar-destino="' + escapeAttr(n) + '">a ' + escapeHtml(visible)
-        + (visible !== nombreReal ? '<small>' + escapeHtml(nombreReal) + '</small>' : '') + '</button>';
+      html += '<label class="hor-dup-item"><input type="checkbox" data-duplicar-check="' + escapeAttr(n) + '" data-duplicar-visible="' + escapeAttr(visible) + '">';
+      html += '<span class="hor-dup-item-cuerpo"><span class="hor-dup-item-nombre">' + escapeHtml(visible)
+        + (visible !== nombreReal ? ' <small>' + escapeHtml(nombreReal) + '</small>' : '') + '</span>';
+      html += '<span class="hor-dup-item-actual">Hoy tiene:</span>' + buildMiniSemana(n, true) + '</span></label>';
     });
     html += '</div>';
+    html += '<button type="button" class="btn-agregar-emp hor-dup-aplicar" data-duplicar-aplicar="1" disabled>Elegí al menos un empleado</button>';
+    html += '<div class="hor-edicion-hint" style="padding:.5rem 0 0">Se reemplazan los 7 días. No se guarda nada hasta que toques "Guardar horario".</div>';
   }
   html += '</div>';
   return html;
+}
+
+// "09:00" → "9", "09:30" → "9:30" — para que la semana entre en 7 columnas angostas.
+function horaCortaDup(h) {
+  if (!h) return '?';
+  var p = String(h).split(':');
+  var hh = String(Number(p[0]));
+  return (p[1] && p[1] !== '00') ? hh + ':' + p[1] : hh;
+}
+
+function semanaSinTurnos(empleado) {
+  var sem = horariosEditando[empleado] || {};
+  return DIAS_KEY.every(function(dk) { return turnoToString(sem[dk] || { tipo:'libre' }) === 'LIBRE'; });
+}
+
+// Tira de 7 días con los mismos colores que la grilla (corrido/medio/cortado/libre).
+function buildMiniSemana(empleado, chico) {
+  var sem = horariosEditando[empleado] || {};
+  var html = '<div class="hor-mini-semana' + (chico ? ' hor-mini-semana-chica' : '') + '">';
+  DIAS_KEY.forEach(function(dk, i) {
+    var val = turnoToString(sem[dk] || { tipo:'libre' });
+    var clase = clasificarTurnoColor(val);
+    var texto = val === 'LIBRE' ? '—' : val.split('|').map(function(bloque) {
+      var r = bloque.trim().split('-');
+      // Entrada arriba, salida abajo: "16:30–20:30" no entra en una columna de ~35px.
+      return escapeHtml(horaCortaDup(r[0])) + '<br>' + escapeHtml(horaCortaDup(r[1]));
+    }).join('<span class="hor-mini-sep"></span>');
+    html += '<div class="hor-mini-dia"><span class="hor-mini-dia-label">' + DIAS_LABEL[i] + '</span>'
+      + '<span class="hor-mini-dia-turno hor-cell-' + clase + '">' + texto + '</span></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function nombresEnLista(nombres) {
+  if (nombres.length <= 1) return nombres.join('');
+  return nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1];
+}
+
+// Actualiza el botón según las casillas marcadas, sin re-renderizar el panel.
+function actualizarBotonDuplicar(contenedor) {
+  var btn = contenedor.querySelector('[data-duplicar-aplicar]');
+  if (!btn) return;
+  var nombres = [];
+  contenedor.querySelectorAll('[data-duplicar-check]:checked').forEach(function(chk) { nombres.push(chk.getAttribute('data-duplicar-visible')); });
+  btn.disabled = !nombres.length;
+  btn.textContent = nombres.length ? 'Reemplazar horario de ' + nombresEnLista(nombres) : 'Elegí al menos un empleado';
 }
 
 // Duplica los 7 días de `origen` sobre `destino` — solo el patrón semanal
 // (objetos turno clonados, §2/§12): nunca nombre, roster, flag externo ni
 // ningún otro dato del destino, que quedan exactamente como estaban.
 // Acción destructiva → confirmCroma() obligatorio (§11).
-async function duplicarHorarioEmpleado(origen, destino) {
+// Acepta uno o varios destinos.
+async function duplicarHorarioEmpleado(origen, destinos) {
   if (guardandoHorario || cargandoSemanaAnterior) return;
-  if (origen === destino || !horariosEditando[origen] || !horariosEditando[destino]) return; // §12
+  var validos = function() {
+    return (destinos || []).filter(function(d) { return d !== origen && horariosEditando[d]; }); // §12
+  };
+  if (!horariosEditando[origen] || !validos().length) return;
+  var nombres = validos().map(nombreVisibleEmpleado);
   var confirmado = await confirmCroma(
-    'Esto reemplazará el horario semanal de ' + nombreVisibleEmpleado(destino) + ' con el horario de ' + nombreVisibleEmpleado(origen) + '.\n\n¿Continuar?',
-    { textoAceptar: 'Continuar' }
+    'Se reemplaza toda la semana de ' + nombresEnLista(nombres) + ' por el horario de ' + nombreVisibleEmpleado(origen) + '.\n\n¿Continuar?',
+    { textoAceptar: 'Reemplazar' }
   );
   if (!confirmado) return;
   // El modal no bloquea el hilo — revalidar todo tras el await.
-  if (guardandoHorario || cargandoSemanaAnterior) return;
-  if (origen === destino || !horariosEditando[origen] || !horariosEditando[destino]) return;
-  DIAS_KEY.forEach(function(dk) {
-    horariosEditando[destino][dk] = clonarTurno(horariosEditando[origen][dk]);
+  if (guardandoHorario || cargandoSemanaAnterior || !horariosEditando[origen]) return;
+  validos().forEach(function(destino) {
+    DIAS_KEY.forEach(function(dk) {
+      horariosEditando[destino][dk] = clonarTurno(horariosEditando[origen][dk] || { tipo:'libre' });
+    });
   });
   horarioTieneCambios  = true;
   panelDuplicarEmpleado= null;
