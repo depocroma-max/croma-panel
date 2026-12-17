@@ -756,6 +756,16 @@ td { padding: 10px 14px; vertical-align: middle; }
 .vista-horarios .app { max-width: 2000px; }
 .hor-sidebar { width: 200px; }
 .hor-hint-seleccion { display: flex; align-items: center; gap: 6px; padding: 0 0 .6rem; }
+/* Columnas parejas: nombre acotado, los 7 días del mismo ancho (antes una
+   nota de "otra sucursal" sin cortar estiraba ese día) y total angosto.
+   El min-width hace que en pantallas chicas aparezca scroll en vez de
+   aplastar las celdas. */
+.hor-table { table-layout: fixed; min-width: 900px; }
+.hor-table th:first-child { width: 200px; min-width: 0; }
+.hor-table th:last-child { width: 76px; }
+.hor-emp-nombre { overflow-wrap: anywhere; }
+.hor-cell-externo-nota { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .hor-table { min-width: 760px; } .hor-table th:first-child { width: 130px; } }
 @media (max-width: 900px) {
   .hor-sidebar { width: 100%; position: static; }
   .hor-layout { flex-direction: column; }
