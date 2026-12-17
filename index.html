@@ -751,6 +751,11 @@ td { padding: 10px 14px; vertical-align: middle; }
 .hor-plantillas { background: var(--white); border: none; border-radius: 20px; box-shadow: 0 2px 14px rgba(0,0,0,.06); padding: .85rem 1.1rem; margin-top: 1rem; }
 .hor-plantillas-head b { font-size: 14px; }
 .hor-plantilla { border-radius: 14px; }
+/* Ancho: Horario semanal usa toda la pantalla (sin el tope de 1400px de
+   .app), sidebar de locales más angosta y sin columna lateral vacía. */
+.vista-horarios .app { max-width: 2000px; }
+.hor-sidebar { width: 200px; }
+.hor-hint-seleccion { display: flex; align-items: center; gap: 6px; padding: 0 0 .6rem; }
 @media (max-width: 900px) {
   .hor-sidebar { width: 100%; position: static; }
   .hor-layout { flex-direction: column; }
@@ -2662,6 +2667,7 @@ function setVista(v) {
   document.getElementById('panelSolucionados').style.display = esPedidos ? '' : 'none';
   document.getElementById('cajasBody').style.display         = esCajas    ? '' : 'none';
   document.getElementById('horariosBody').style.display      = esHorarios ? '' : 'none';
+  document.body.classList.toggle('vista-horarios', esHorarios); // libera el tope de 1400px de .app
   document.getElementById('entradasBody').style.display      = esEntradas ? '' : 'none';
   document.getElementById('mapaBody').style.display          = esMapa     ? '' : 'none';
   document.getElementById('stockBody').style.display         = esStock    ? '' : 'none';
@@ -3741,7 +3747,9 @@ function renderContenidoLocal() {
         || { tipo: 'libre', h1: '', h2: '', h3: '', h4: '' };
       htmlLado += buildEditorCeldaHorario(celdaHorarioActiva.empleado, celdaHorarioActiva.dia, turnoActivo);
     } else {
-      htmlLado += '<div class="hor-lado-vacio">' + icon('info','ic-xs') + ' Seleccioná un día de la grilla para editar su turno.</div>';
+      // Sin nada seleccionado no se reserva la columna lateral (310px que
+      // le robaban ancho a la grilla): el aviso va como una línea arriba.
+      html += '<div class="hor-edicion-hint hor-hint-seleccion">' + icon('info','ic-xs') + ' Tocá un día de la grilla para editar su turno.</div>';
     }
   }
 
