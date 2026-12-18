@@ -1562,6 +1562,73 @@ tbody tr:hover { background: var(--gray-50); }
   .nvd-grid { grid-template-columns: 1fr; }
   .nvd-regla { display: none; }
 }
+
+/* Horario semanal compacto. Todo el alcance queda dentro de esta vista. */
+#horariosBody .horarios-header { margin-bottom: 12px; gap: 10px 16px; }
+#horariosBody .horarios-titulo-grupo { align-items: center; gap: 14px; }
+#horariosBody .horarios-title { font-size: 24px; }
+#horariosBody #semanaInfoBar { display: none; }
+#horariosBody .hor-local-selector { max-width: 240px; min-height: 38px; padding: 7px 30px 7px 14px; border: 1px solid var(--gray-200); border-radius: 999px; background: var(--white); color: var(--black); font: 700 13px var(--font-body); box-shadow: var(--shadow-sm); cursor: pointer; }
+#horariosBody .hor-local-selector:focus-visible, #horariosBody .hor-compartir summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#horariosBody .hor-layout { display: block; }
+#horariosBody .hor-panel-head { display: none; }
+#horariosBody .hor-kpis { display: flex; flex-wrap: wrap; gap: 0; padding: 4px 0; margin: 0; background: var(--white); border: 1px solid var(--gray-100); border-radius: 12px; box-shadow: var(--shadow-sm); }
+#horariosBody .hor-kpi { flex: 1 1 auto; flex-direction: row; align-items: center; justify-content: center; gap: 9px; padding: 8px 14px; border-radius: 0; background: transparent; box-shadow: none; }
+#horariosBody .hor-kpi + .hor-kpi { border-left: 1px solid var(--gray-100); }
+#horariosBody .hor-kpi-ico { width: 22px; height: 22px; background: none; }
+#horariosBody .hor-kpi-text { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+#horariosBody .hor-kpi-num { font-size: 19px; line-height: 1.2; }
+#horariosBody .hor-kpi-label { font-size: 12px; font-weight: 500; }
+#horariosBody .hor-toolbar { padding: 10px 0; gap: 8px 16px; }
+#horariosBody .hor-leyenda { gap: 8px 16px; }
+#horariosBody .hor-leyenda small { display: none; }
+#horariosBody .hor-leyenda-dot { width: 11px; height: 11px; }
+#horariosBody .hor-toolbar .btn-editar-hor, #horariosBody .hor-toolbar .btn-compartir { padding: 7px 12px; border-radius: 9px; }
+#horariosBody .hor-compartir { position: relative; }
+#horariosBody .hor-compartir summary { list-style: none; cursor: pointer; }
+#horariosBody .hor-compartir summary::-webkit-details-marker { display: none; }
+#horariosBody .hor-compartir-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 220px; padding: 5px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; box-shadow: var(--shadow-sm); }
+#horariosBody .hor-compartir-menu button { width: 100%; text-align: left; padding: 11px 10px; border: none; border-radius: 6px; background: transparent; color: var(--black); font: 12px var(--font-body); cursor: pointer; }
+#horariosBody .hor-compartir-menu button:hover, #horariosBody .hor-compartir-menu button:focus-visible { background: var(--gray-100); }
+#horariosBody .hor-table-wrap { padding: 4px 8px 8px; border-radius: 14px; max-height: calc(100dvh - 280px); overflow: auto; }
+#horariosBody .hor-table { border-spacing: 0; min-width: 940px; }
+#horariosBody .hor-table th { position: sticky; top: -4px; z-index: 3; background: var(--white); padding: 8px 4px; border-bottom: 1px solid var(--gray-100); }
+#horariosBody .hor-table th.hor-th-hoy { background: var(--black); border-radius: 8px; }
+#horariosBody .hor-table th:first-child { width: 195px; }
+#horariosBody .hor-table th:last-child { width: 72px; }
+#horariosBody .hor-table td { height: 44px; padding: 3px 4px; border-bottom: 1px solid var(--gray-100); }
+#horariosBody .hor-table th:first-child, #horariosBody .hor-table td:first-child { position: sticky; left: -8px; background: var(--white); z-index: 2; padding-left: 8px; }
+#horariosBody .hor-table th:first-child { z-index: 4; }
+#horariosBody .hor-emp-cell { gap: 9px; }
+#horariosBody .hor-avatar { width: 28px; height: 28px; font-size: 11px; box-shadow: 0 0 0 1px var(--gray-200); }
+#horariosBody .hor-emp-nombre { font-size: 12px; letter-spacing: 0; }
+#horariosBody .hor-cell { padding: 4px 5px; border-radius: 7px; font-size: 12px; line-height: 1.35; }
+#horariosBody .hor-cell-libre { background: transparent; border: 1px solid transparent; }
+#horariosBody .hor-table td.hor-dia-hoy { background: #f6f7f8; }
+#horariosBody .hor-table .hor-fila-conflicto > td:first-child { background: #fef2f2; }
+#horariosBody .hor-total-pill { min-width: 52px; padding: 4px 6px; font-size: 12px; border: none; border-radius: 999px; }
+#horariosBody .hor-captura { padding: 12px; background: var(--white); }
+#horariosBody .hor-captura .hor-panel-head { display: flex; padding-bottom: 12px; }
+#horariosBody .hor-captura .hor-panel-titulo { font-size: 24px; }
+#horariosBody .hor-export-semana { margin-left: auto; font-size: 13px; }
+#horariosBody .hor-captura .hor-table-wrap { overflow: visible; max-height: none; box-shadow: none; }
+#horariosBody .hor-captura .hor-table th, #horariosBody .hor-captura .hor-table td:first-child { position: static; }
+@media (max-width: 700px) {
+  #horariosBody .horarios-title { font-size: 21px; }
+  #horariosBody .horarios-titulo-grupo { gap: 8px; width: 100%; }
+  #horariosBody #horEstadoLocal { width: 100%; }
+  #horariosBody .hor-kpi { flex: 1 1 45%; justify-content: flex-start; padding: 7px 10px; }
+  #horariosBody .hor-kpi + .hor-kpi { border-left: 0; }
+  #horariosBody .hor-kpi-ico { display: flex; width: 18px; height: 18px; }
+  #horariosBody .hor-kpi-num { font-size: 17px; }
+  #horariosBody .hor-toolbar .hor-panel-actions { width: auto; flex-wrap: wrap; }
+  #horariosBody .hor-toolbar button, #horariosBody .hor-compartir summary { min-height: 40px; }
+  #horariosBody .hor-table-wrap { max-height: 65dvh; }
+  #horariosBody .hor-table { min-width: 900px; }
+  #horariosBody .hor-table th:first-child { width: 150px; }
+  #horariosBody .hor-local-selector { max-width: 200px; }
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -1811,7 +1878,9 @@ tbody tr:hover { background: var(--gray-50); }
       <div class="horarios-header">
         <div class="horarios-titulo-grupo">
           <span class="horarios-title" id="horariosTitleTxt">Horario semanal</span>
-          <div class="semana-info-bar" id="semanaInfoBar"></div>
+          <select id="horLocalSelector" class="hor-local-selector" aria-label="Local del horario semanal" onchange="seleccionarLocalHorario(this.value)"><option value="">Cargando locales…</option></select>
+          <span id="horEstadoLocal" aria-live="polite"></span>
+          <div class="semana-info-bar" id="semanaInfoBar" hidden></div>
         </div>
         <div class="semana-nav">
           <button class="btn-semana" id="btnSemanaAnt" title="Semana anterior" aria-label="Semana anterior"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -1820,12 +1889,6 @@ tbody tr:hover { background: var(--gray-50); }
         </div>
       </div>
       <div class="hor-layout">
-        <aside class="hor-sidebar">
-          <div class="hor-sidebar-search">
-            <input type="text" id="horSidebarBuscar" placeholder="Buscar local..." aria-label="Buscar local" oninput="filtrarSidebarLocales()" />
-          </div>
-          <div class="hor-sidebar-list" id="horSidebarList"></div>
-        </aside>
         <div id="horariosGrid">
           <div class="loading-state"><div class="spinner"></div><p>Cargando horarios...</p></div>
         </div>
@@ -3411,15 +3474,12 @@ function renderHorarios(semanaId, dias) {
 var _horSucursalesVer = [];
 var _horDiasActuales  = [];
 
-function filtrarSidebarLocales() {
-  horarioBusquedaSidebar = document.getElementById('horSidebarBuscar').value;
-  renderSidebarLocales();
-}
-
+// El selector conserva el guard de cambios y el orden por rol del módulo.
 async function seleccionarLocalHorario(suc) {
-  // Fase 2 §14: si el usuario elige "Seguir editando" ante el confirm, se
-  // aborta acá — horarioSucActiva no cambia, el sidebar sigue mostrando la
-  // sucursal que se estaba editando.
+  var selector = document.getElementById('horLocalSelector');
+  // Hasta resolver el guard, mostrar el local cuyo borrador sigue abierto.
+  selector.value = horarioSucActiva || '';
+  if (suc === horarioSucActiva || _horSucursalesVer.indexOf(suc) < 0) return;
   if (!(await confirmarSalidaEdicionHorario())) return;
   horarioSucActiva = suc;
   renderSidebarLocales();
@@ -3427,24 +3487,14 @@ async function seleccionarLocalHorario(suc) {
 }
 
 function renderSidebarLocales() {
-  var lista = document.getElementById('horSidebarList');
-  if (!lista) return;
-  var filtro = horarioBusquedaSidebar.trim().toLowerCase();
-  var visibles = _horSucursalesVer.filter(function(s){ return s.toLowerCase().indexOf(filtro) >= 0; });
-
-  var html = '';
-  visibles.forEach(function(suc) {
-    var empleados = horariosData[suc] || [];
-    var cargado   = empleados.length > 0;
-    var sucKey    = suc.split(' ')[0];
-    var activo    = suc === horarioSucActiva;
-    html += '<button type="button" class="hor-sidebar-item' + (activo ? ' active' : '') + '" onclick="seleccionarLocalHorario(\'' + suc.replace(/'/g, "\\'") + '\')">';
-    html += '<span class="hor-sidebar-pin" style="color:var(--suc-' + sucKey + ')">' + icon('mapPin', 'ic-xs') + '</span>';
-    html += '<span class="hor-sidebar-nombre">' + suc + '</span>';
-    html += '<span class="hor-sidebar-dot ' + (cargado ? 'ok' : 'pend') + '" title="' + (cargado ? 'Horario cargado' : 'Pendiente') + '"></span>';
-    html += '</button>';
-  });
-  lista.innerHTML = html || '<div class="hor-sidebar-empty">' + icon('info','ic-xs') + ' Sin coincidencias</div>';
+  var selector = document.getElementById('horLocalSelector');
+  if (!selector) return;
+  selector.innerHTML = _horSucursalesVer.map(function(suc) {
+    var cargado = (horariosData[suc] || []).length > 0;
+    return '<option value="' + escapeAttr(suc) + '">' + escapeHtml(suc)
+      + (cargado ? '' : ' · Pendiente') + '</option>';
+  }).join('') || '<option value="">Sin locales</option>';
+  selector.value = horarioSucActiva || '';
 }
 
 function leyendaItemHorario(clase, label, rango) {
@@ -3484,14 +3534,14 @@ function buildResumenSemanaHorario(filas) {
   });
   var prom = asignados ? horas / asignados : 0;
   function card(cls, ico, num, label, sub) {
-    return '<div class="hor-kpi hor-kpi-' + cls + '"><span class="hor-kpi-ico">' + icon(ico, 'ic-sm') + '</span><div><div class="hor-kpi-num">' + num + '</div><div class="hor-kpi-label">' + label + '</div>' + (sub ? '<div class="hor-kpi-sub">' + sub + '</div>' : '') + '</div></div>';
+    return '<div class="hor-kpi hor-kpi-' + cls + '"' + (sub ? ' title="' + escapeAttr(sub) + '"' : '') + '><span class="hor-kpi-ico">' + icon(ico, 'ic-sm') + '</span><div class="hor-kpi-text"><span class="hor-kpi-num">' + num + '</span> <span class="hor-kpi-label">' + label + '</span></div></div>';
   }
   return '<div class="hor-kpis">'
-    + card('azul', 'users', asignados, 'Empleados asignados', (filas.length - asignados) + ' sin asignar')
-    + card('azul', 'clock', formatearHorasHorario(horas), 'Horas en la semana', asignados ? 'Prom. ' + formatearHorasHorario(prom) + ' por empleado' : '')
-    + card('amarillo', 'calendar', cortados, 'Turnos cortados', '')
-    + card('verde', 'sun', medios, 'Medios turnos', '')
-    + card('gris', 'minus', libres, 'Días libres', '')
+    + card('azul', 'users', asignados, 'empleados', (filas.length - asignados) + ' sin asignar')
+    + card('azul', 'clock', formatearHorasHorario(horas), 'semanales', asignados ? 'Prom. ' + formatearHorasHorario(prom) + ' por empleado' : '')
+    + card('amarillo', 'calendar', cortados, 'cortados', '')
+    + card('verde', 'sun', medios, 'medios turnos', '')
+    + card('gris', 'minus', libres, 'días libres', '')
     + '</div>';
 }
 // Plantillas de turnos (rediseño V2): predefinidos del usuario, guardados en
@@ -3668,6 +3718,11 @@ function renderContenidoLocal() {
   } else {
     html += cargado ? '<span class="hor-ok-tag">' + icon('check','ic-xs') + ' Horario cargado</span>' : '<span class="hor-pendiente-tag">' + icon('clock','ic-xs') + ' Pendiente</span>';
   }
+  document.getElementById('horEstadoLocal').innerHTML = editando
+    ? '<span class="hor-editando-tag">✎ Editando horario</span>'
+    : (cargado ? '<span class="hor-ok-tag">' + icon('check','ic-xs') + ' Horario cargado</span>'
+      : '<span class="hor-pendiente-tag">' + icon('clock','ic-xs') + ' Pendiente</span>');
+  html += '<span class="hor-export-semana">' + escapeHtml(document.getElementById('semanaLabel').textContent) + '</span>';
   var htmlHead = html;
   html = '<div class="hor-panel-actions">';
 
@@ -3701,12 +3756,10 @@ function renderContenidoLocal() {
   }
 
   if (!editando && cargado) {
-    html += '<button class="btn-compartir" onclick="compartirHorario(\'' + sucIdSafe + '\')" title="Copiar imagen">';
-    html += '<svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
-    html += ' Compartir imagen</button>';
-    html += '<button class="btn-compartir" onclick="compartirEmail(\'' + sucIdSafe + '\')" title="Compartir por mail" style="border-color:#3b82f6;color:#3b82f6">';
-    html += '<svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;flex-shrink:0"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>';
-    html += ' Mail</button>';
+    html += '<details class="hor-compartir" data-html2canvas-ignore="true"><summary class="btn-compartir">Compartir ' + icon('chevronDown','ic-xs') + '</summary><div class="hor-compartir-menu">';
+    html += '<button type="button" onclick="this.closest(\'details\').open=false;compartirHorario(\'' + sucIdSafe + '\')">Copiar o descargar imagen</button>';
+    html += '<button type="button" onclick="this.closest(\'details\').open=false;compartirEmail(\'' + sucIdSafe + '\')">Compartir por mail</button>';
+    html += '</div></details>';
   }
 
   html += '</div>';
@@ -3832,6 +3885,7 @@ function renderContenidoLocal() {
       html += '</div></td>';
       var horasFila = 0;
       DIAS_KEY.forEach(function(dk, i) {
+        var claseHoyTd = dias[i].toDateString() === hoyStr ? ' hor-dia-hoy' : '';
         var val;
         if (editando) {
           var turno = (horariosEditando[emp.empleado] && horariosEditando[emp.empleado][dk]) || { tipo:'libre', h1:'', h2:'', h3:'', h4:'' };
@@ -3848,7 +3902,7 @@ function renderContenidoLocal() {
           // <button>, así que sin esto quedarían fuera del tab order —
           // mínimo de accesibilidad pedido en Fase 2 §20, no una auditoría
           // completa.
-          html += '<td class="hor-cell-clickable' + (activa ? ' hor-celda-activa' : '') + (enConflicto ? ' hor-celda-conflicto' : '') + '" data-empleado="' + escapeAttr(emp.empleado) + '" data-dia="' + dk + '"'
+          html += '<td class="hor-cell-clickable' + claseHoyTd + (activa ? ' hor-celda-activa' : '') + (enConflicto ? ' hor-celda-conflicto' : '') + '" data-empleado="' + escapeAttr(emp.empleado) + '" data-dia="' + dk + '"'
             + ' tabindex="0" role="button" aria-label="Editar turno de ' + escapeAttr(nombreVisible) + ' el ' + DIAS_LABEL[i] + (enConflicto ? ' (horario superpuesto con otra sucursal)' : '') + '">';
           html += '<span class="hor-cell hor-cell-' + clase + '">' + texto + '</span>';
           // Nota informativa (Fase 6): si ya tiene horas en OTRA sucursal
@@ -3907,7 +3961,7 @@ function renderContenidoLocal() {
               }).join('');
             }
           }
-          html += '<td><span class="hor-cell hor-cell-' + clase + '"' + tituloVista + '>' + textoVista + '</span>' + notaVista + '</td>';
+          html += '<td class="' + claseHoyTd.trim() + '"><span class="hor-cell hor-cell-' + clase + '"' + tituloVista + '>' + textoVista + '</span>' + notaVista + '</td>';
         }
         horasFila += horasDeValorHorario(val);
       });
@@ -5246,6 +5300,19 @@ function mensajeConflictoHorario(c) {
     ', que se superpone con el horario que intentás cargar (' + c.horarioNuevo.replace('-', ' a ') + ').';
 }
 
+function prepararCapturaHorario(doc, el) {
+  var panel = doc.getElementById(el.id);
+  if (!panel) return;
+  panel.classList.add('hor-captura');
+  panel.querySelectorAll('.hor-toolbar').forEach(function(bar) { bar.style.display = 'none'; });
+  // La captura debe incluir todas las columnas aun desde una pantalla chica.
+  var tabla = el.querySelector('.hor-table');
+  if (tabla) {
+    panel.style.width = Math.max(el.offsetWidth, tabla.scrollWidth + 24) + 'px';
+    panel.querySelector('.hor-table-wrap').style.maxHeight = 'none';
+  }
+}
+
 async function compartirHorario(sucIdSafe) {
   var el = document.getElementById('suc_' + sucIdSafe);
   if (!el) return;
@@ -5259,7 +5326,8 @@ async function compartirHorario(sucIdSafe) {
       backgroundColor: '#ffffff',
       scale: 2,
       useCORS: true,
-      logging: false
+      logging: false,
+      onclone: function(doc) { prepararCapturaHorario(doc, el); }
     });
 
     // Restaurar botones
@@ -5293,7 +5361,7 @@ async function compartirEmail(sucIdSafe) {
   btns.forEach(function(b){ b.style.visibility = 'hidden'; });
 
   try {
-    var canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2, useCORS: true, logging: false });
+    var canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2, useCORS: true, logging: false, onclone: function(doc) { prepararCapturaHorario(doc, el); } });
     btns.forEach(function(b){ b.style.visibility = ''; });
 
     var nombreSuc  = sucIdSafe.replace(/_/g,' ');
@@ -7206,3 +7274,4 @@ function toast(msg, tipo) {
 <script src="navidad-equipos.js?v=20261127"></script>
 </body>
 </html>
+
