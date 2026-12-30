@@ -2385,11 +2385,11 @@ function initNav() {
   }
 
   // Ocultar navegación de pedidos/cajas si es encargado, horarios u operador.
-  // El encargado sí ve Pedidos (solo lectura, de su local) para leer las
-  // respuestas que les dejan; Cajas sigue oculta para él.
+  // El encargado (locales) ve solo En vivo, Horario semanal, Entradas y Stock:
+  // tampoco Mapa de reparto ni Equipos Navidad (ya no los usan, 2026-12-30).
   if (sesionRol === 'encargado' || sesionRol === 'horarios' || sesionRol === 'operador') {
-    var ocultar = ['navCajas', 'drawerNavCajas'];
-    if (sesionRol !== 'encargado') ocultar.push('navPedidos', 'drawerNavPedidos');
+    var ocultar = ['navCajas', 'drawerNavCajas', 'navPedidos', 'drawerNavPedidos'];
+    if (sesionRol === 'encargado') ocultar.push('navMapa', 'drawerNavMapa');
     ocultar.forEach(function(id){
       var el = document.getElementById(id);
       if (el) el.style.display = 'none';
@@ -2420,9 +2420,9 @@ function initNav() {
     var elDNEV = document.getElementById('drawerNavEnVivo');
     if (elDNEV) elDNEV.style.display = '';
   }
-  // Equipos Navidad: admin/horarios (todos los locales), encargado (edita el
-  // suyo), operador (solo lectura). El backend vuelve a validar cada escritura.
-  if (sesionRol === 'admin' || sesionRol === 'encargado' || sesionRol === 'horarios' || sesionRol === 'operador') {
+  // Equipos Navidad: admin/horarios (todos los locales), operador (solo
+  // lectura). El backend vuelve a validar cada escritura.
+  if (sesionRol === 'admin' || sesionRol === 'horarios' || sesionRol === 'operador') {
     ['navNavidad', 'drawerNavNavidad'].forEach(function(id){
       var el = document.getElementById(id);
       if (el) el.style.display = '';
@@ -2485,14 +2485,14 @@ function obtenerVistaInicial() {
   var vistasValidas = ['hoy', 'cajas', 'horarios', 'entradas', 'mapa'];
   if (sesionRol === 'admin' || sesionRol === 'encargado') vistasValidas.push('stock', 'envivo');
   if (sesionRol === 'encargado') {
-    vistasValidas = vistasValidas.filter(function(v) { return v !== 'cajas'; });
+    vistasValidas = ['envivo', 'horarios', 'entradas', 'stock'];
   } else if (sesionRol === 'horarios' || sesionRol === 'operador') {
     vistasValidas = vistasValidas.filter(function(v) { return v !== 'hoy' && v !== 'cajas'; });
   }
   if (sesionRol === 'horarios') {
     vistasValidas = vistasValidas.filter(function(v) { return v !== 'entradas'; });
   }
-  if (sesionRol === 'admin' || sesionRol === 'encargado' || sesionRol === 'horarios' || sesionRol === 'operador') vistasValidas.push('navidad');
+  if (sesionRol === 'admin' || sesionRol === 'horarios' || sesionRol === 'operador') vistasValidas.push('navidad');
 
   var guardada = null;
   try { guardada = localStorage.getItem('croma_panel_ultima_vista'); } catch(e) {}
