@@ -102,10 +102,15 @@ const PAYLOADS = [
 ];
 const LEGITIMOS = ['O\'Neill', '"Big" & Co', 'Café <VIP> 50% & más', 'Rock & Roll "En vivo"', "Día d'été \\ barra"];
 
-function dataset(texto, ids) {
+// Lejana a propósito: una fecha que vence archiva las entradas y deja la grilla
+// vacía, y entonces los payloads pasan sin controlar nada.
+const FECHA_VIGENTE = '2099-12-15';
+const FECHA_PASADA = '2020-01-15';
+
+function dataset(texto, ids, fecha) {
   // Misma forma para inocuo y malicioso: solo cambian los textos
   const mk = (id, suc, extra) => Object.assign({
-    id: id, sucursal: suc, nombre: texto, precio: 1000, fecha: '2026-12-15',
+    id: id, sucursal: suc, nombre: texto, precio: 1000, fecha: fecha || FECHA_VIGENTE,
     lugar: texto, obs: texto, agotado: false,
   }, extra || {});
   return {
@@ -163,6 +168,22 @@ PAYLOADS.concat(LEGITIMOS).forEach((p) => {
     if (/[<>"']/.test(p)) {
       [h.grid, h.evt, h.side].forEach((s) => assert.ok(!s.includes(p), 'payload crudo en el HTML'));
     }
+  });
+});
+
+t('archivadas: los payloads también se escapan al verlas', () => {
+  const archivadas = (texto, id) => {
+    const env = crearEntorno();
+    env.ctx.entVerArchivo = true;
+    env.ctx.entradasData = dataset(texto, ['ENT-1', id, 'ENT-3'], FECHA_PASADA);
+    return renderTodo(env);
+  };
+  const ref = archivadas('Evento normal', 'ENT-2');
+  assert.strictEqual((ref.grid.match(/class="ent-item[^"]* archivada"/g) || []).length, 3, 'deben verse las 3 archivadas');
+  PAYLOADS.forEach((p) => {
+    const h = archivadas(p, p);
+    assert.deepStrictEqual(estructura(h.grid), estructura(ref.grid), 'cambió la estructura con ' + p);
+    assert.ok(!HANDLER.test(h.grid) && !HANDLER.test(h.evt), 'handler inline con ' + p);
   });
 });
 
