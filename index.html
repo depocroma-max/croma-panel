@@ -1312,173 +1312,121 @@ tbody tr:hover { background: var(--gray-50); }
 }
 
 /* ── EN VIVO (fichadas de hoy, vía croma-horarios) ── */
-.envivo-bar {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
-  background: var(--white); border: 1px solid var(--gray-100);
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
-  padding: 14px 18px; margin-bottom: 1.25rem;
-}
-.envivo-bar-dia  { font-family: var(--font-display); font-size: 24px; letter-spacing: 1px; color: var(--black); text-transform: capitalize; }
-.envivo-bar-hora { font-size: 13px; color: var(--gray-600); }
-.envivo-bar-hora b { color: var(--black); font-variant-numeric: tabular-nums; }
-.envivo-bar-total { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray-600); }
-.envivo-bar-total b { font-family: var(--font-display); font-size: 28px; line-height: 1; color: var(--success); }
-.envivo-live-dot {
-  width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34,197,94,.5); animation: envivoPulse 1.8s infinite;
-}
-@keyframes envivoPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(34,197,94,.5); }
-  70%  { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
-  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-}
-.envivo-board   { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-.envivo-card    { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); border-top: 3px solid var(--gray-200); box-shadow: var(--shadow-sm); overflow: hidden; }
-.envivo-card.activa { border-top-color: var(--card-suc, var(--gray-400)); }
-.envivo-card.vacia  { opacity: .72; }
-.envivo-card-head   { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; }
-.envivo-card-pin    { display: inline-flex; align-items: center; }
-.envivo-card-suc    { font-weight: 800; font-size: 14px; letter-spacing: .2px; color: var(--black); }
-.envivo-card-count  { margin-left: auto; display: inline-flex; align-items: baseline; gap: 4px; }
-.envivo-card-count b { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--success); }
-.envivo-card-count.cero b { color: var(--gray-400); }
-.envivo-card-count span { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--gray-400); }
-.envivo-presentes { display: flex; flex-direction: column; gap: 2px; padding: 0 8px 8px; }
-.envivo-emp       { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: var(--radius-sm); }
-.envivo-emp:hover { background: var(--gray-50); }
-.envivo-emp-avatar { position: relative; width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; overflow: hidden; }
+.app:has(#envivoBody:not([style*="none"])) { max-width: 1640px; padding-top: 34px; }
+.envivo-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 26px; padding: 0 20px; }
+.envivo-bar-main { min-width: 0; }
+.envivo-bar-dia { font: 800 30px/1.2 var(--font-body); letter-spacing: -.9px; color: var(--black); text-transform: none; }
+.envivo-bar-dia::first-letter { text-transform: uppercase; }
+.envivo-bar-hora { display: block; margin-top: 5px; font-size: 15px; color: var(--gray-600); font-variant-numeric: tabular-nums; }
+.envivo-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; flex: 0 1 920px; }
+.envivo-chip { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 78px; padding: 12px 16px; background: var(--white); border: 1px solid #e9e9e7; border-radius: 16px; box-shadow: 0 2px 3px rgba(0,0,0,.03), 0 5px 14px rgba(0,0,0,.035); }
+.envivo-chip > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.envivo-chip b { font: 800 29px/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.envivo-chip > div > span { color: var(--black); font-size: 13px; white-space: nowrap; }
+.envivo-metrica-icono { display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; background: #f0fdf4; }
+.envivo-metrica-icono svg { width: 23px; height: 23px; }
+.envivo-chip.ok { color: #15803d; }
+.envivo-chip.prox { color: #2563eb; } .envivo-chip.prox .envivo-metrica-icono { background: #eff6ff; }
+.envivo-chip.atraso { color: #dc2626; } .envivo-chip.atraso .envivo-metrica-icono { background: #fef2f2; }
+.envivo-chip.prueba { color: #737982; } .envivo-chip.prueba .envivo-metrica-icono { background: #f5f6f7; }
+.envivo-chip.cero { color: #737982; }
+.envivo-live-dot { width: 16px; height: 16px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 0 5px #dcfce7; }
+.envivo-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 24px 12px; }
+.envivo-card { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid #e9e9e7; border-top: 5px solid var(--card-suc, #6b7280); border-radius: 18px; box-shadow: 0 2px 3px rgba(0,0,0,.035), 0 5px 14px rgba(0,0,0,.04); overflow: hidden; }
+.envivo-card-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 12px; min-height: 56px; }
+.envivo-card-pin { display: inline-flex; flex-shrink: 0; color: var(--card-suc); }
+.envivo-card-pin svg { width: 20px; height: 20px; }
+.envivo-card-suc { min-width: 0; font-size: 16px; font-weight: 800; letter-spacing: -.35px; }
+.envivo-card-count { display: inline-flex; align-items: baseline; gap: 4px; margin-left: auto; padding: 5px 8px; border-radius: 8px; background: #dcfce7; color: #166534; white-space: nowrap; }
+.envivo-card-count b { font: 800 14px/1 var(--font-body); }
+.envivo-card-count span { font-size: 11px; font-weight: 600; }
+.envivo-card-count.cero { background: #f3f4f6; color: #6b7280; }
+.envivo-presentes { padding: 0 16px; margin-bottom: 12px; }
+.envivo-columnas { display: grid; grid-template-columns: minmax(0, 1fr) 48px 48px; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid #e7e8ea; color: #555b62; font-size: 11px; }
+.envivo-columnas span:not(:first-child) { text-align: right; }
+.envivo-emp { display: grid; grid-template-columns: 34px minmax(0, 1fr) 48px 48px; gap: 10px; align-items: center; min-height: 43px; padding: 4px 0; border-bottom: 1px solid #eceef0; }
+.envivo-emp:last-child { border-bottom: none; }
+.envivo-emp-avatar { position: relative; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: var(--card-suc-light, #f3f4f6); font-size: 12px; font-weight: 700; }
 .envivo-emp-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.envivo-emp-avatar .estado-dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--white); }
-.estado-dot.presente { background: var(--success); }
-.estado-dot.pausa    { background: var(--warning); }
-.envivo-emp-info     { display: flex; flex-direction: column; min-width: 0; }
-.envivo-emp-nombre   { font-size: 13px; font-weight: 800; color: var(--black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.envivo-emp-meta     { font-size: 11px; color: var(--gray-600); }
-.envivo-card-foot { margin-top: auto; border-top: 1px dashed var(--gray-100); padding: 9px 16px; display: flex; flex-direction: column; gap: 4px; }
-.envivo-foot-line { font-size: 11.5px; color: var(--gray-600); display: flex; align-items: center; gap: 6px; }
-.envivo-foot-line b { color: var(--gray-800); font-weight: 800; }
-.envivo-foot-line.fin   { color: var(--gray-400); }
-.envivo-foot-line.fin b { color: var(--gray-500); font-weight: 500; }
-.envivo-vacia-msg { padding: 18px 16px; font-size: 12.5px; color: var(--gray-400); text-align: center; }
-@media (max-width: 700px) {
-  .envivo-board { grid-template-columns: 1fr; }
-}
-/* === En vivo V3 — mismo lenguaje que Horario Semanal (paleta y colores de sucursal intactos) === */
-.envivo-bar { gap: 12px 24px; padding: 16px 20px; border: none; border-radius: 20px; box-shadow: 0 2px 14px rgba(0,0,0,.06); justify-content: space-between; }
-.envivo-bar-main { display: flex; flex-direction: column; gap: 2px; }
-.envivo-bar-dia { font-size: 30px; line-height: 1; letter-spacing: 1.5px; }
-.envivo-bar-hora { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--gray-600); }
-.envivo-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.envivo-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 14px; font-size: 12px; font-weight: 600; background: var(--gray-50); color: var(--gray-600); }
-.envivo-chip b { font-family: var(--font-display); font-size: 24px; line-height: 1; letter-spacing: .5px; }
-.envivo-chip.ok { background: #f0fdf4; color: #16a34a; } .envivo-chip.ok b { color: #15803d; }
-.envivo-chip.prox { background: #eff6ff; color: #2563eb; } .envivo-chip.prox b { color: #1d4ed8; }
-.envivo-chip.atraso { background: #fef2f2; color: #dc2626; } .envivo-chip.atraso b { color: #b91c1c; }
-.envivo-chip.prueba { background: var(--gray-100); color: var(--gray-600); } .envivo-chip.prueba b { color: var(--gray-800); }
-.envivo-chip.cero { background: var(--gray-50); color: var(--gray-400); } .envivo-chip.cero b { color: var(--gray-400); }
-.envivo-board { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
-.envivo-card { border: none; border-radius: 20px; box-shadow: 0 2px 14px rgba(0,0,0,.06); border-top: none; position: relative; min-height: 190px; }
-.envivo-card::before { content: ''; height: 4px; background: var(--gray-200); }
-.envivo-card.activa::before { background: var(--card-suc, var(--gray-400)); }
-.envivo-card.vacia { opacity: 1; }
-.envivo-card.vacia .envivo-card-suc { color: var(--gray-600); }
-.envivo-card.con-atraso { box-shadow: 0 2px 14px rgba(220,38,38,.14); }
-.envivo-card-head { padding: 14px 18px 8px; gap: 10px; }
-.envivo-card-pin { width: 34px; height: 34px; justify-content: center; border-radius: 12px; background: var(--card-suc-light, var(--gray-50)); }
-.envivo-card-suc { font-size: 15px; font-weight: 800; }
-.envivo-card-count { padding: 4px 12px; border-radius: 999px; background: #f0fdf4; gap: 6px; white-space: nowrap; flex-shrink: 0; }
-.envivo-card-count.cero { background: var(--gray-50); }
-.envivo-card-count b { font-size: 24px; }
-.envivo-presentes { padding: 2px 10px 10px; gap: 4px; }
-.envivo-emp { align-items: flex-start; padding: 9px 10px; border-radius: 14px; background: var(--gray-50); }
-.envivo-emp:hover { background: var(--gray-100); }
-.envivo-emp-avatar { width: 40px; height: 40px; font-size: 13px; box-shadow: 0 0 0 2px var(--white); }
-.envivo-emp-nombre { font-size: 14px; }
-.envivo-emp-meta { font-size: 12px; margin-top: 1px; }
-.envivo-emp-meta b { color: var(--black); font-weight: 700; font-variant-numeric: tabular-nums; }
-.envivo-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.envivo-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--gray-100); color: var(--gray-600); }
+.envivo-emp-avatar .estado-dot { position: absolute; right: 0; bottom: 0; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid white; background: #22c55e; }
+.envivo-emp-info { min-width: 0; }
+.envivo-emp-nombre { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.envivo-hora { text-align: right; font-size: 13px; color: var(--black); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.envivo-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.envivo-tag { font-size: 10px; padding: 2px 6px; background: #f3f4f6; color: #62666c; border-radius: 6px; }
 .envivo-tag.aviso { background: #fef3c7; color: #92400e; }
-.envivo-vacia-msg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 22px 16px; color: var(--gray-400); }
-.envivo-card-foot { border-top: none; background: var(--gray-50); padding: 10px 14px 12px; gap: 8px; margin: 0 8px 8px; border-radius: 14px; }
+.envivo-card-foot { display: flex; flex-direction: column; gap: 10px; margin: auto 10px 10px; }
+.envivo-sec { padding: 10px 12px; border-radius: 13px; background: #f3f4f5; }
+.envivo-card:not(.auxiliar) .envivo-sec { min-height: 140px; }
+.envivo-sec-titulo { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--black); margin-bottom: 7px; }
+.envivo-sec-titulo svg { flex-shrink: 0; color: #555b62; }
+.envivo-prox { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid #e4e6e9; color: var(--black); font-size: 12px; }
+.envivo-prox:last-child { border-bottom: none; }
+.envivo-prox b { font-weight: 600; overflow-wrap: anywhere; }
+.envivo-prox span { flex-shrink: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
 .envivo-alertas { display: flex; flex-direction: column; gap: 6px; }
-.envivo-alerta { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 12px; }
+.envivo-alerta { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 11px; color: #b91c1c; background: #ffe5e7; }
 .envivo-alerta svg { flex-shrink: 0; }
-.envivo-alerta-txt { flex: 1; min-width: 0; color: #7f1d1d; }
-.envivo-alerta-txt b { color: #991b1b; font-weight: 800; }
-.envivo-alerta em { font-style: normal; font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #dc2626; color: #fff; white-space: nowrap; }
-.envivo-sec { display: flex; flex-direction: column; gap: 4px; }
-.envivo-sec-titulo { font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 2px; }
-.envivo-prox { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--gray-600); padding: 5px 8px; border-radius: 10px; background: var(--white); }
-.envivo-prox svg { color: #2563eb; flex-shrink: 0; }
-.envivo-prox b { color: var(--gray-800); font-weight: 800; }
-.envivo-prox span { margin-left: auto; font-size: 11.5px; }
-.envivo-prox i { font-style: normal; font-weight: 700; color: var(--black); font-variant-numeric: tabular-nums; }
+.envivo-alerta-txt { min-width: 0; }
+.envivo-alerta-txt b { display: block; font-size: 13px; font-weight: 800; }
+.envivo-alerta-txt small { display: block; margin-top: 2px; color: #572c30; font-size: 11px; }
+.envivo-foot-line { display: flex; align-items: baseline; gap: 6px; padding: 0 4px; color: #5d6269; font-size: 12px; overflow-wrap: anywhere; }
+.envivo-foot-line svg { flex-shrink: 0; align-self: center; }
 .envivo-foot-line.pausa { color: #92400e; }
-.envivo-foot-line.pausa svg { color: #d97706; }
-.envivo-foot-line.prueba { color: var(--gray-500); }
-.envivo-foot-line.prueba svg { color: var(--gray-400); }
-/* Ajuste al boceto aprobado: encabezado en una fila, filas limpias, alerta en pildora */
-.envivo-bar { padding: 18px 26px; border-radius: 22px; }
-.envivo-bar-main { flex-direction: row; align-items: center; gap: 16px; }
-.envivo-bar-dia { font-size: 36px; }
-.envivo-bar-hora { padding-left: 16px; border-left: 1px solid var(--gray-200); font-size: 14px; }
-.envivo-chip { border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 500; }
-.envivo-chip b { font-size: 26px; }
-.envivo-card { border-radius: 22px; }
-.envivo-card-pin { width: auto; height: auto; background: none; border-radius: 0; }
-.envivo-emp { background: none; padding: 7px 10px; }
-.envivo-emp:hover { background: var(--gray-50); }
-.envivo-emp-avatar { width: 44px; height: 44px; }
-.envivo-card-foot { background: none; margin: 0 18px 14px; border-radius: 0; border-top: 1px solid var(--gray-100); padding: 12px 0 0; gap: 6px; }
-.envivo-sec-titulo { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--black); margin-bottom: 4px; }
-.envivo-sec-titulo svg { color: var(--gray-600); }
-.envivo-prox { background: none; padding: 3px 2px; gap: 8px; font-size: 13px; }
-.envivo-prox svg { color: var(--gray-400); }
-.envivo-prox span { margin-left: 0; font-size: 13px; }
-.envivo-alerta { border-radius: 999px; padding: 8px 14px; background: #fee2e2; border: none; }
-.envivo-alerta-txt { color: #991b1b; }
-.envivo-alerta em { background: none; color: #991b1b; padding: 0; font-weight: 700; }
-@media (max-width: 700px) {
-  .envivo-bar-main { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .envivo-bar-hora { padding-left: 0; border-left: none; }
-  .envivo-bar-dia { font-size: 28px; }
-}
-@media (max-width: 700px) {
-  .envivo-bar { padding: 14px; }
+.envivo-foot-line.fin { color: #6b7280; }
+.envivo-vacia-msg { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 12px; color: #737982; font-size: 12px; }
+.envivo-card.auxiliar { grid-column: span 5; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-content: start; }
+.envivo-card.auxiliar .envivo-card-head { grid-column: 1 / -1; padding-bottom: 12px; }
+.envivo-card.auxiliar .envivo-card-suc { font-size: 19px; }
+.envivo-card.auxiliar .envivo-card-foot { margin: 0 16px 16px 8px; padding-left: 20px; border-left: 1px solid #e7e8ea; align-self: center; }
+.envivo-card.auxiliar .envivo-sec { background: none; padding: 0; }
+.envivo-card.auxiliar .envivo-presentes { margin-bottom: 14px; }
+.envivo-card.auxiliar .envivo-emp { border-bottom: none; }
+/* Encargado de Depo u Oficina: su tarjeta va primera y ocupa toda la fila, sin cortar la de los locales */
+.envivo-card.auxiliar:first-child { grid-column: 1 / -1; }
+.envivo-board > .loading-state, .envivo-board > .envivo-vacia-msg { grid-column: 1 / -1; }
+@media (max-width: 1550px) and (min-width: 1281px) {
+  .envivo-card-head { padding: 14px 12px; gap: 5px; }
+  .envivo-card-suc { font-size: 12px; }
+  .envivo-card-count { padding: 4px 6px; }
+  .envivo-card-count span { font-size: 10px; }
+  .envivo-presentes { padding: 0 12px; }
+  .envivo-emp { grid-template-columns: 28px minmax(0, 1fr) 40px 40px; gap: 6px; }
+  .envivo-columnas { grid-template-columns: minmax(0, 1fr) 40px 40px; gap: 6px; }
+  .envivo-emp-avatar { width: 28px; height: 28px; }
+  .envivo-emp-nombre { font-size: 11px; }
+  .envivo-hora { font-size: 12px; }
+  .envivo-bar { padding: 0; }
   .envivo-bar-dia { font-size: 26px; }
-  .envivo-chips { width: 100%; }
-  .envivo-chip { flex: 1 1 0; min-width: 0; justify-content: center; padding: 8px 8px; flex-wrap: wrap; text-align: center; }
-  .envivo-chip > span:not(.envivo-live-dot) { font-size: 10px; }
+  .envivo-chips { flex-basis: 750px; gap: 10px; }
+  .envivo-chip { padding: 12px; gap: 8px; }
 }
-/* Escala compacta: entre el tamaño original y el rediseño inicial (entra todo en pantalla) */
-.envivo-bar { padding: 12px 20px; margin-bottom: 1rem; border-radius: 18px; }
-.envivo-bar-dia { font-size: 28px; }
-.envivo-bar-hora { font-size: 12px; padding-left: 12px; }
-.envivo-chips { gap: 6px; }
-.envivo-chip { padding: 6px 14px; font-size: 12.5px; gap: 6px; }
-.envivo-chip b { font-size: 20px; }
-.envivo-board { gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-.envivo-card { border-radius: 18px; min-height: 140px; }
-.envivo-card-head { padding: 10px 14px 4px; gap: 8px; }
-.envivo-card-suc { font-size: 14px; }
-.envivo-card-count { padding: 2px 10px; gap: 5px; }
-.envivo-card-count b { font-size: 20px; }
-.envivo-card-count span { font-size: 9px; }
-.envivo-presentes { padding: 0 8px 6px; gap: 1px; }
-.envivo-emp { padding: 5px 8px; gap: 10px; align-items: center; }
-.envivo-emp-avatar { width: 36px; height: 36px; font-size: 12px; }
-.envivo-emp-nombre { font-size: 13px; }
-.envivo-emp-meta { font-size: 11.5px; margin-top: 0; }
-.envivo-tags { margin-top: 2px; }
-.envivo-tag { font-size: 9.5px; padding: 1px 7px; }
-.envivo-vacia-msg { padding: 14px 12px; font-size: 12px; gap: 4px; }
-.envivo-card-foot { margin: 0 14px 10px; padding-top: 8px; gap: 4px; }
-.envivo-alerta { padding: 5px 12px; font-size: 11.5px; gap: 6px; }
-.envivo-sec-titulo { font-size: 12px; margin-bottom: 1px; }
-.envivo-prox { padding: 1px 2px; font-size: 12px; gap: 6px; }
-.envivo-prox span { font-size: 12px; }
-.envivo-foot-line { font-size: 11.5px; }
+@media (max-width: 1280px) {
+  .envivo-bar { flex-direction: column; align-items: stretch; padding: 0; }
+  .envivo-chips { flex-basis: auto; }
+  .envivo-board { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .envivo-card.auxiliar { grid-column: span 3; display: flex; }
+  .envivo-card.auxiliar .envivo-card-foot { border-left: none; padding-left: 0; margin: auto 10px 10px; align-self: stretch; }
+  .envivo-card.auxiliar .envivo-sec { background: #f3f4f5; padding: 10px 12px; }
+}
+@media (max-width: 980px) {
+  .envivo-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .envivo-board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .envivo-card.auxiliar { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .app:has(#envivoBody:not([style*="none"])) { padding: 20px 14px; }
+  .envivo-bar { gap: 18px; margin-bottom: 20px; }
+  .envivo-bar-dia { font-size: 25px; letter-spacing: -.6px; }
+  .envivo-bar-hora { font-size: 13px; }
+  .envivo-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .envivo-chip { padding: 12px; min-height: 74px; gap: 8px; }
+  .envivo-chip b { font-size: 26px; }
+  .envivo-chip > div > span { font-size: 11px; white-space: normal; }
+  .envivo-board { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .envivo-card, .envivo-card.auxiliar { grid-column: auto; }
+  .envivo-card-head { padding: 14px 16px; }
+}
 
 
 /* ── EQUIPOS NAVIDAD ── */
@@ -3079,9 +3027,46 @@ async function cargarEnVivo() {
   renderEnVivoPanel();
 }
 
+// Presentación compartida por los dos caminos (igual que Croma Horarios): las
+// horas y los estados siguen viniendo del backend.
+function envivoClaseSucursal(suc) {
+  return suc.id === 'DEPO' || suc.id === 'OFICINA' ? ' auxiliar' : '';
+}
+function envivoCabeceraEmpleados() {
+  return '<div class="envivo-columnas" aria-hidden="true"><span>Empleado</span><span>Entrada</span><span>Salida</span></div>';
+}
+function envivoFilaEmpleado(empleado, suc, entrada, salida, tags) {
+  var ent = escapeAttr(entrada || '?'), sal = escapeAttr(salida || '?');
+  return '<div class="envivo-emp">' +
+    envivoAvatarHTML(empleado, suc, 'presente') +
+    '<div class="envivo-emp-info"><span class="envivo-emp-nombre" title="' + escapeAttr(empleado) + '">' + escapeHtml(envivoNombreCorto(empleado)) + '</span>' +
+    (tags ? '<span class="envivo-tags">' + tags + '</span>' : '') + '</div>' +
+    '<span class="envivo-hora" aria-label="Entrada ' + ent + '">' + ent + '</span>' +
+    '<span class="envivo-hora" aria-label="Salida ' + sal + '">' + sal + '</span></div>';
+}
+// Barra superior: día, hora de refresco (cosmética, nunca decide un estado) y
+// contadores. null = contador que esa fuente no informa.
+function envivoResumen(presentes, proximos, atrasados, aPrueba) {
+  var bar = document.getElementById('envivoBar');
+  if (!bar) return;
+  var ahora = new Date();
+  var hora = String(ahora.getHours()).padStart(2, '0') + ':' + String(ahora.getMinutes()).padStart(2, '0');
+  function chip(cls, ico, num, label) {
+    return '<div class="envivo-chip ' + cls + (num ? '' : ' cero') + '"><span class="envivo-metrica-icono">' + ico + '</span><div><b>' + num + '</b><span>' + label + '</span></div></div>';
+  }
+  bar.innerHTML =
+    '<div class="envivo-bar-main"><h1 class="envivo-bar-dia">' + DIAS_FULL_ENVIVO[ahora.getDay()] + ' ' + ahora.getDate() + ' de ' + MESES_ES_ENVIVO[ahora.getMonth()].toLowerCase() + '</h1>' +
+    '<span class="envivo-bar-hora">Actualizado ' + hora + '</span></div>' +
+    '<div class="envivo-chips">' +
+    chip('ok', '<span class="envivo-live-dot"></span>', presentes, 'Trabajando') +
+    (proximos == null ? '' : chip('prox', icon('calendar', 'icon-20'), proximos, proximos === 1 ? 'Próximo ingreso' : 'Próximos ingresos')) +
+    (atrasados == null ? '' : chip('atraso', icon('alertTriangle', 'icon-20'), atrasados, atrasados === 1 ? 'Atrasado' : 'Atrasados')) +
+    (aPrueba == null ? '' : chip('prueba', icon('user', 'icon-20'), aPrueba, 'A prueba')) +
+    '</div>';
+}
+
 function renderEnVivoPanel() {
   var cont = document.getElementById('envivoContainer');
-  var bar  = document.getElementById('envivoBar');
   if (envivoData === null) {
     cont.innerHTML = '<div class="envivo-vacia-msg">Error al cargar los datos en vivo</div>';
     return;
@@ -3128,7 +3113,7 @@ function renderEnVivoPanel() {
 
     var hayDatos = regsSuc.length > 0;
 
-    html += '<div class="envivo-card ' + (presentes.length ? 'activa' : 'vacia') + '" style="--card-suc:' + suc.color + '">';
+    html += '<div class="envivo-card' + envivoClaseSucursal(suc) + ' ' + (presentes.length ? 'activa' : 'vacia') + '" style="--card-suc:' + suc.color + '">';
     html += '<div class="envivo-card-head">';
     html += '<span class="envivo-card-pin" style="color:' + suc.color + '">' + icon('mapPin', 'icon-16') + '</span>';
     html += '<span class="envivo-card-suc">' + suc.nombre + '</span>';
@@ -3136,14 +3121,9 @@ function renderEnVivoPanel() {
     html += '</div>';
 
     if (presentes.length) {
-      html += '<div class="envivo-presentes">';
+      html += '<div class="envivo-presentes">' + envivoCabeceraEmpleados();
       presentes.forEach(function(o) {
-        html += '<div class="envivo-emp">' +
-          envivoAvatarHTML(o.emp, suc, 'presente') +
-          '<div class="envivo-emp-info">' +
-          '<span class="envivo-emp-nombre">' + envivoNombreCorto(o.emp) + '</span>' +
-          '<span class="envivo-emp-meta">Ingreso ' + o.est.entra + ' - Sale ' + o.est.salida + '</span>' +
-          '</div></div>';
+        html += envivoFilaEmpleado(o.emp, suc, o.est.entra, o.est.salida, '');
       });
       html += '</div>';
     } else if (hayDatos) {
@@ -3168,14 +3148,7 @@ function renderEnVivoPanel() {
 
   cont.innerHTML = html || '<div class="envivo-vacia-msg">Sin sucursales</div>';
 
-  if (bar) {
-    var hh = String(ahora.getHours()).padStart(2, '0');
-    var mm = String(ahora.getMinutes()).padStart(2, '0');
-    bar.innerHTML =
-      '<span class="envivo-bar-dia">' + DIAS_FULL_ENVIVO[ahora.getDay()] + ' ' + ahora.getDate() + ' ' + MESES_ES_ENVIVO[ahora.getMonth()].toLowerCase() + '</span>' +
-      '<span class="envivo-bar-hora">actualizado <b>' + hh + ':' + mm + '</b></span>' +
-      '<span class="envivo-bar-total"><span class="envivo-live-dot"></span>EN VIVO · <b>' + totalPresentes + '</b>&nbsp;trabajando</span>';
-  }
+  envivoResumen(totalPresentes, null, null, null);
 }
 
 // Fase 3C — render del camino Node (ENVIVO_NODE=true). Reusa el mismo DOM
@@ -3189,7 +3162,6 @@ function renderEnVivoPanel() {
 // `item.puntualidad`, ya calculados por croma-backend.
 function renderEnVivoPanelNode() {
   var cont = document.getElementById('envivoContainer');
-  var bar  = document.getElementById('envivoBar');
 
   if (envivoDataNode === null) {
     cont.innerHTML = '<div class="envivo-vacia-msg">' + (envivoErrorNode || 'Error al cargar los datos en vivo') + '</div>';
@@ -3226,7 +3198,7 @@ function renderEnVivoPanelNode() {
 
     var hayDatos = items.length > 0;
 
-    html += '<div class="envivo-card ' + (presentes.length ? 'activa' : 'vacia') + (atrasados.length ? ' con-atraso' : '') + '" style="--card-suc:' + suc.color + ';--card-suc-light:' + suc.colorLight + '">';
+    html += '<div class="envivo-card' + envivoClaseSucursal(suc) + ' ' + (presentes.length ? 'activa' : 'vacia') + (atrasados.length ? ' con-atraso' : '') + '" style="--card-suc:' + suc.color + ';--card-suc-light:' + suc.colorLight + '">';
     html += '<div class="envivo-card-head">';
     html += '<span class="envivo-card-pin" style="color:' + suc.color + '">' + icon('mapPin', 'icon-16') + '</span>';
     html += '<span class="envivo-card-suc">' + suc.nombre + '</span>';
@@ -3234,7 +3206,7 @@ function renderEnVivoPanelNode() {
     html += '</div>';
 
     if (presentes.length) {
-      html += '<div class="envivo-presentes">';
+      html += '<div class="envivo-presentes">' + envivoCabeceraEmpleados();
       presentes.forEach(function(item) {
         var tags = '';
         if (item.puntualidad && item.puntualidad.estado === 'LLEGO_TARDE') {
@@ -3246,13 +3218,7 @@ function renderEnVivoPanelNode() {
         if (item.inconsistencias && item.inconsistencias.length) {
           tags += '<span class="envivo-tag aviso">⚠ revisar horario</span>';
         }
-        html += '<div class="envivo-emp">' +
-          envivoAvatarHTML(item.empleado, suc, 'presente') +
-          '<div class="envivo-emp-info">' +
-          '<span class="envivo-emp-nombre">' + envivoNombreCorto(item.empleado) + '</span>' +
-          '<span class="envivo-emp-meta">Ingreso <b>' + (item.real ? item.real.entrada : '?') + '</b> · Sale <b>' + (item.real ? item.real.salida : '?') + '</b></span>' +
-          (tags ? '<span class="envivo-tags">' + tags + '</span>' : '') +
-          '</div></div>';
+        html += envivoFilaEmpleado(item.empleado, suc, item.real && item.real.entrada, item.real && item.real.salida, tags);
       });
       html += '</div>';
     } else if (hayDatos) {
@@ -3269,9 +3235,9 @@ function renderEnVivoPanelNode() {
           var minutos = item.puntualidad ? item.puntualidad.minutos : '?';
           var esVuelta = item.puntualidad && item.puntualidad.estado === 'ATRASO_DE_VUELTA';
           var bloque = (item.plan && item.plan.bloqueActualIndex != null && item.plan.bloques[item.plan.bloqueActualIndex]) ? item.plan.bloques[item.plan.bloqueActualIndex].entrada : '?';
-          html += '<div class="envivo-alerta">' + icon('alertTriangle', 'icon-14') +
-            '<span class="envivo-alerta-txt"><b>' + envivoNombreCorto(item.empleado) + '</b> · ' +
-            (esVuelta ? 'atrasado de vuelta · debía volver ' : 'atrasado · debía entrar ') + bloque + ' · <em>' + minutos + ' min</em></span></div>';
+          html += '<div class="envivo-alerta">' + icon('alertTriangle', 'icon-20') +
+            '<span class="envivo-alerta-txt"><b>' + escapeHtml(envivoNombreCorto(item.empleado)) + ' · ' + escapeHtml(minutos) + ' min de atraso' + (esVuelta ? ' de vuelta' : '') + '</b>' +
+            '<small>' + (esVuelta ? 'Vuelta prevista ' : 'Entrada prevista ') + escapeHtml(bloque) + '</small></span></div>';
         });
         html += '</div>';
       }
@@ -3281,9 +3247,14 @@ function renderEnVivoPanelNode() {
       });
       if (proximos.length) {
         html += '<div class="envivo-sec"><div class="envivo-sec-titulo">' + icon('clock', 'icon-14') + 'Próximos ingresos (' + proximos.length + ')</div>';
+        // Orden visual únicamente (proximos ya es una copia filtrada).
+        proximos.sort(function(a, b) {
+          var ma = hhmmAMinEnVivo(a.proximo && a.proximo.entrada), mb = hhmmAMinEnVivo(b.proximo && b.proximo.entrada);
+          return (isNaN(ma) ? 9999 : ma) - (isNaN(mb) ? 9999 : mb);
+        });
         proximos.forEach(function(item) {
           var entra = item.proximo ? item.proximo.entrada : '?';
-          html += '<div class="envivo-prox">' + icon('clock', 'icon-14') + '<b>' + envivoNombreCorto(item.empleado) + '</b><span>· entra <i>' + entra + '</i></span></div>';
+          html += '<div class="envivo-prox"><b>' + escapeHtml(envivoNombreCorto(item.empleado)) + '</b><span>' + escapeHtml(entra) + '</span></div>';
         });
         html += '</div>';
       }
@@ -3304,28 +3275,7 @@ function renderEnVivoPanelNode() {
 
   cont.innerHTML = html || '<div class="envivo-vacia-msg">Sin sucursales</div>';
 
-  if (bar) {
-    // Cosmético únicamente (día mostrado + hora de refresco de pantalla) —
-    // NUNCA se usa para decidir ningún estado, ver comentario de cabecera
-    // de esta función. Mismo formato que el camino legacy para no generar
-    // diferencia visual.
-    var ahora = new Date();
-    var hh = String(ahora.getHours()).padStart(2, '0');
-    var mm = String(ahora.getMinutes()).padStart(2, '0');
-    function chip(cls, ico, num, label, pre) {
-      return '<span class="envivo-chip ' + cls + (num ? '' : ' cero') + '">' + ico + (pre ? '<span>' + pre + '</span>' : '') + '<b>' + num + '</b><span>' + label + '</span></span>';
-    }
-    bar.innerHTML =
-      '<div class="envivo-bar-main">' +
-      '<span class="envivo-bar-dia">' + DIAS_FULL_ENVIVO[ahora.getDay()] + ' ' + ahora.getDate() + ' ' + MESES_ES_ENVIVO[ahora.getMonth()].toLowerCase() + '</span>' +
-      '<span class="envivo-bar-hora">' + icon('clock', 'icon-12') + ' actualizado <b>' + hh + ':' + mm + '</b></span></div>' +
-      '<div class="envivo-chips">' +
-      chip('ok', '<span class="envivo-live-dot"></span>', totalPresentes, 'trabajando', 'EN VIVO ·') +
-      chip('prox', icon('calendar', 'icon-14'), totalProximos, totalProximos === 1 ? 'próximo ingreso' : 'próximos ingresos') +
-      chip('atraso', icon('alertTriangle', 'icon-14'), totalAtrasados, totalAtrasados === 1 ? 'atrasado' : 'atrasados') +
-      chip('prueba', icon('user', 'icon-14'), totalAPrueba, 'a prueba') +
-      '</div>';
-  }
+  envivoResumen(totalPresentes, totalProximos, totalAtrasados, totalAPrueba);
 }
 
 async function cargarHorarios() {
